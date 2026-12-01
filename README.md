@@ -106,6 +106,8 @@ python3 splice_fixtick.py 3b 7b internvl m4 q32
 | Token-log-probability and P(True) variants, strong pixel arm, real data, PlotQA images | `NB=2000 python3 analysis/analyze_audit_gpu.py` |
 | P(True) with the question (B6) and the Holm correction | `python3 analysis/b6q_tables.py` |
 | Families without value labels; ties and clustering of concentrated errors; the axis-from-zero quirk | `NB=2000 python3 analysis/review_nolabel.py`, `NB=10 python3 analysis/review_concentrated.py`, `NB=10 python3 analysis/audit_axiszero.py` |
+| Labels against library on their common instances (paired) | `NB=5000 python3 analysis/paired_factor_test.py` (`DRAWS=20 NB=2000` for the sensitivity check) |
+| B3 and semantic entropy scored against their own self-consistency answer | `NB=5000 python3 analysis/rescore_sc_target.py` |
 | Human answerability audit | `analysis/A1_detail.json`, `analysis/score_A1.json` (scored by `analysis/score_A1.py`) |
 
 **4. Figures.**
