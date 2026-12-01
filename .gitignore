@@ -1,0 +1,13 @@
+# generated data and model outputs (released separately)
+data/
+results/
+annotation_A1/
+# python and editor leftovers
+__pycache__/
+*.pyc
+*.bak*
+.ipynb_checkpoints/
+# SLURM logs
+*.out
+*.err
+_rendeq_smoke/

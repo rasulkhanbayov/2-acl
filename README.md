@@ -1,78 +1,128 @@
-# Supplementary Material
+# RENDEQ: render-equivalence sets for testing consensus-based hallucination detection
 
-This bundle accompanies the anonymous EACL submission "When Does Consensus Mean
-Correctness? Measuring the Agreement--Accuracy Coupling with Semantics-Preserving
-Re-Rendering." It contains the code used to build the RENDEQ generator and to run
-every analysis reported in the paper, plus a small illustrative sample of the
-generated data. Per double-blind policy, the full dataset, the complete result
-files, and a public repository link are withheld until camera-ready (see the
-Ethics Statement in the paper); this bundle is scoped to what a reviewer needs to
-inspect the method and reproduce a result on a small scale.
+Code for the paper *When Does Consensus Mean Correctness? Testing Consistency-Based Hallucination Detection in VLMs with Re-Rendered Charts*.
 
-## Contents
+RENDEQ redraws the data behind a chart in many styles. Every rendering in a set shares a programmatically exact answer. A VLM is asked the same question on every rendering, and two quantities are computed from its answers:
+- **REA**, the agreement across renderings;
+- **RM**, the answer aggregated across them (mode or median).
+
+Both are scored against the exact key. The repository contains:
+- the generator;
+- the inference, baseline and scoring code;
+- the SLURM jobs that produced every model output in the paper;
+- the analysis scripts that turn those outputs into the paper's numbers, together with their stored outputs;
+- the figure scripts.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `rendeq_generator.py` | The generator: data → question → exact answer and intermediate reads → K styled renderings (matplotlib and plotly), with self-checks |
+| `rendereq_infer.py`, `rendereq_baselines.py`, `score_predictions.py`, `rendereq_metrics.py` | Inference (greedy, at most 64 new tokens), baselines B1–B6, scoring, metrics |
+| `compute_ptrue_all.py`, `compute_semantic_entropy.py`, `rea_b1_combined.py` | P(True) with the question shown, semantic entropy, the REA+B1 combination |
+| `build_real_data_anchor.py`, `prepare_plotqa_original.py` | Real-data check from PlotQA tables, and PlotQA's own images |
+| `build_augmentation_baseline.py`, `build_strong_augmentation.py` | Mild and strong pixel-augmentation arms |
+| `merge_pools.py`, `rebuild_fixtick.py`, `make_fixtick_sets.py`, `splice_fixtick.py` | Assemble the final pools, and the tick-locator fix (described in the paper's data-validation appendix) |
+| `slurm/` | GPU jobs (set `REPO_ROOT`, your account and QoS before `sbatch`) |
+| `analysis/` | Scripts that produce every number in the paper, with their stored JSON outputs |
+| `figures/` | Figure scripts |
+| `requirements/` | Exact package lists of the inference, analysis and rendering environments |
+| `sample_data/` | 14 instances of v4 (two per family) in their final form, with all 8 renderings each |
+
+The full generated data (`data/`) and the model outputs (`results/`) are not part of this repository. The data will be released under CC-BY-4.0.
+
+## Quick look on the sample data
+
+Each record in `sample_data/manifest_sample.jsonl` holds:
+- the question;
+- the exact answer with the intermediate reads it was computed from;
+- the style of each of the 8 renderings.
+
+All labels are generator-assigned placeholders. To run one model on the sample and score it:
 
 ```
-supplementary/
-  code/            generator, inference/scoring harness, and every analysis script
-  sample_data/     14 illustrative RENDEQ instances (2 per plot family, 112 renderings)
-  README.md        this file
+python3 rendereq_infer.py --manifest sample_data/manifest_sample.jsonl --img-dir sample_data/images \
+    --model Qwen/Qwen2.5-VL-3B-Instruct --out results/sample_3b.jsonl
+python3 score_predictions.py --predictions results/sample_3b.jsonl \
+    --manifest sample_data/manifest_sample.jsonl --out results/sample_3b_scored.jsonl
 ```
 
-## `code/`
+Fourteen instances only show that the pipeline runs. The scorer's summary statistics and its directional check are not meaningful at this size.
 
-- `rendeq_generator.py` — the RENDEQ generator (Section 5 of the paper). Produces
-  a render-equivalence set `(D, q, a*, {intermediate reads}, {(theta_i, x_i)})` per
-  instance: exact data, an exact programmatic answer, and `K` cosmetically distinct
-  renderings that share that answer by construction. No GPU or model dependency.
-- `rendereq_infer.py` — the inference harness that queries a VLM on each rendering.
-  Structurally excludes the answer key from anything the model sees.
-- `rendereq_baselines.py` — the five label-free/weak-label baselines (B1--B5) compared
-  against agreement ($\mathrm{REA}$) throughout the paper.
-- `rendereq_metrics.py` — $\mathrm{REA}$, $\mathrm{RM}$, RFR, RER, AUROC, risk--coverage,
-  ECE, McNemar's test, and the cluster-bootstrap routines used for every confidence
-  interval reported in the paper.
-- `score_predictions.py` — the only script that loads the answer key; computes accuracy,
-  $\mathrm{REA}$, and $\mathrm{RM}$ against ground truth.
-- `analyze_*.py`, `ablate_tau.py`, `compute_L.py`, `compute_rea_pair.py`,
-  `compute_rfr_rer.py`, `per_family_2way_bootstrap.py`, `rea_b1_combined.py`,
-  `style_factor_bootstrap.py` — the scripts behind each numbered table and figure in
-  the paper (aggregation vs. self-consistency, error decomposition, calibration, the
-  $K$-ablation, the style-factor attribution, the diffuseness estimate $\hat L$, and
-  the REA-vs-B1 logistic combination).
-- `requirements.txt` — Python dependencies.
+`python3 rendeq_generator.py --render` runs the generator's self-checks and draws a few sets into `./_rendeq_smoke/`.
 
-Some module docstrings show example CLI invocations against an earlier internal
-dataset layout (paths like `/ephemeral/rendeq_data_v2/...`); these are illustrative
-only. To run against the sample data in this bundle, point `--manifest` at
-`sample_data/manifest_sample.jsonl` and `--img-dir` at `sample_data/images/`.
+## Environments and hardware
 
-## `sample_data/`
+| Purpose | Key versions | Package list |
+|---|---|---|
+| Inference: Qwen2.5-VL 3B/7B/32B, InternVL2-8B, all baselines | Python 3.10, torch 2.5.1+cu121, transformers 5.14.1, accelerate 1.14.0, qwen-vl-utils 0.0.14 | `requirements/inference.txt` |
+| Inference: Gemma-3-12B (needs torch ≥ 2.6) | as above, torch 2.6.0+cu124 | `requirements/inference_gemma3.txt` |
+| Analysis and figures (CPU) | numpy 2.2.6, matplotlib 3.10.9, scipy 1.15.3 | `requirements/analysis.txt` |
+| Rendering the chart images | matplotlib 3.10.9 for the original renderings and 3.11.2 for the regenerated ones (both read from the PNG metadata), plotly 5.24.1, kaleido 0.2.1 (kaleido 1.x is incompatible with plotly 5.x) | `requirements/rendering.txt` (the environment of the regenerated renderings, Python 3.14) |
 
-Two instances from each of the paper's seven plot families (bar, grouped bar,
-stacked bar, line, scatter, pie, log-axis), each with its full set of 8 renderings
-(`manifest_sample.jsonl` + `images/`) — 14 instances, 112 images total. This is a
-small excerpt of one full dataset instantiation (`v4` in the paper's replication);
-the same generator, run with different seeds, produces the other two independently
-generated instantiations (`v5`, `v6`) pooled throughout the results.
+- **GPUs:** A100 80 GB. Qwen2.5-VL-32B runs on one GPU with `--mem=96000MB`.
+- **Gated model:** Gemma-3-12B is gated on the Hugging Face Hub. Accept its license, then run `export HF_TOKEN=...` before `sbatch`.
+- **Model licenses:** Qwen2.5-VL-7B/32B Apache-2.0, Qwen2.5-VL-3B Qwen Research License, InternVL2-8B MIT, Gemma-3-12B Gemma Terms of Use.
 
-Every instance in `manifest_sample.jsonl` carries:
-- `instance_id`, `family`, and `question` (type and text),
-- the exact answer `answer` (value, type, and the intermediate reads it was computed
-  from),
-- `renderings`: the 8 style configurations and their image filenames.
+## Reproducing the paper
 
-All data is synthetic: category and series labels (e.g. "South", "Q4", "Site D")
-are generator-assigned placeholders, not real-world entities.
+All commands run from the repository root.
 
-## Anonymity
+**1. Data.**
 
-This bundle has been checked for author names, institutional affiliations, and
-identifying file paths. Any remaining generic paths (e.g. `/ephemeral/...`) refer
-to a scratch mount name used during development and do not identify the authors
-or their institution.
+| Data | Built by | Seed |
+|---|---|---|
+| Synthetic instantiations v4, v5, v6 (350 instances each, K=8, 50 per family) | `python3 rendeq_generator.py --build data/rendeq_v4 --n-per-family 50 --K 8 --seed 0`, then the same with `--answerability-fixes` into `data/rendeq_v4_fixed` (v5 and v6 likewise). `merge_pools.py` keeps the fixed version of every instance the fixes changed. | 0, 1, 2 |
+| Real-data tables (350 PlotQA validation tables) | `build_real_data_anchor.py --annotations <annotations_val.json> --out data/rendeq_real_anchor_v3` | 100 |
+| PlotQA's own images (285 instances) | `prepare_plotqa_original.py` | — |
+| Mild pixel arm | `build_augmentation_baseline.py` | 200 |
+| Strong pixel arm | `build_strong_augmentation.py` | 300 |
 
-## License (at camera-ready)
+**2. GPU jobs** (one per model where a model key is taken). Each script's header lists its outputs.
 
-The generator, agreement/aggregation code, and evaluation scripts will be released
-under the MIT license; the RENDEQ data (instances, manifests, and rendered images)
-under CC-BY-4.0, per the paper's Ethics Statement.
+| Result | Job |
+|---|---|
+| Main inference and baselines B1–B6 in bf16 for 3B, 7B, InternVL2-8B | `slurm/run_rerun_bf16.sh` |
+| Gemma-3-12B | `slurm/run_fourth_model.sh`, `slurm/run_pixel_m4.sh` |
+| Qwen2.5-VL-32B | `slurm/run_32b.sh`, `slurm/run_pixel_q32.sh` |
+| Token log-probabilities, P(True) with the question, strong pixel arm, real data, PlotQA images | `slurm/run_audit_gpu.sh <3b\|7b\|internvl\|m4\|q32>` |
+| Re-run of the renderings affected by the tick-locator fix | `slurm/run_fixtick.sh <model>` |
+
+Then assemble the final pools on CPU:
+
+```
+python3 merge_pools.py --models 3b 7b internvl m4 q32
+python3 splice_fixtick.py 3b 7b internvl m4 q32
+```
+
+**3. Analysis.** Set `MODELS="7b 3b internvl m4 q32"`. The resample counts below reproduce the stored JSONs in `analysis/`.
+
+| Paper content | Command |
+|---|---|
+| Tables 2–3, Fig. 2, per-model and per-family results, calibration, K and τ, pitfall, mild pixel arm, held-fixed ablation, lifts | `NB=5000 python3 analysis/recompute_merged.py` |
+| Diffuseness and render-flip rate by family | `python3 analysis/recompute_extras.py` |
+| Robustness checks | `NB=1000 python3 analysis/adversarial_audit.py`, `NB=1000 python3 analysis/audit_splithalf.py` |
+| Residual key problems, L̂ at K=4/6/8, effect of the tick-locator bug | `python3 analysis/audit_keys.py`, `python3 analysis/audit_lhat_k.py`, `python3 analysis/audit_mislabel.py` |
+| Token-log-probability and P(True) variants, strong pixel arm, real data, PlotQA images | `NB=2000 python3 analysis/analyze_audit_gpu.py` |
+| P(True) with the question (B6) and the Holm correction | `python3 analysis/b6q_tables.py` |
+| Families without value labels; ties and clustering of concentrated errors; the axis-from-zero quirk | `NB=2000 python3 analysis/review_nolabel.py`, `NB=10 python3 analysis/review_concentrated.py`, `NB=10 python3 analysis/audit_axiszero.py` |
+| Human answerability audit | `analysis/A1_detail.json`, `analysis/score_A1.json` (scored by `analysis/score_A1.py`) |
+
+**4. Figures.**
+
+```
+python3 figures/make_figures.py
+python3 figures/make_fig_coupling.py
+```
+
+**Statistics:**
+- Intervals are cluster bootstraps over instances.
+- Cross-model summaries average per-model differences.
+- Families use a two-way bootstrap.
+- The detector comparisons use a Holm correction over 35 tests.
+- Bootstrap and cross-validation use seed 42.
+- The REA+B1 combination has an L2 penalty of 1e-3, 5 folds, and a 3-fold refit in each of 300 bootstrap replicates.
+
+## License
+
+The code is released under the MIT license (see `LICENSE`), and the data under CC-BY-4.0.

@@ -1,0 +1,107 @@
+{
+ "7b": {
+  "wrong": 39,
+  "conc": 29,
+  "ties": 5,
+  "unan": 6,
+  "share": 0.7435897435897436,
+  "share_no_ties": 0.7058823529411765,
+  "fam": {
+   "line": 10,
+   "grouped_bar": 6,
+   "stacked_bar": 1,
+   "scatter": 9,
+   "bar": 1,
+   "log_axis": 1,
+   "pie": 1
+  }
+ },
+ "3b": {
+  "wrong": 74,
+  "conc": 54,
+  "ties": 5,
+  "unan": 17,
+  "share": 0.7297297297297297,
+  "share_no_ties": 0.7101449275362319,
+  "fam": {
+   "line": 10,
+   "grouped_bar": 8,
+   "scatter": 28,
+   "bar": 1,
+   "log_axis": 2,
+   "stacked_bar": 2,
+   "pie": 3
+  }
+ },
+ "internvl": {
+  "wrong": 93,
+  "conc": 58,
+  "ties": 13,
+  "unan": 9,
+  "share": 0.6236559139784946,
+  "share_no_ties": 0.5625,
+  "fam": {
+   "grouped_bar": 11,
+   "stacked_bar": 3,
+   "scatter": 26,
+   "pie": 6,
+   "line": 12
+  }
+ },
+ "m4": {
+  "wrong": 92,
+  "conc": 48,
+  "ties": 11,
+  "unan": 4,
+  "share": 0.5217391304347826,
+  "share_no_ties": 0.4567901234567901,
+  "fam": {
+   "line": 9,
+   "grouped_bar": 10,
+   "stacked_bar": 3,
+   "scatter": 18,
+   "bar": 2,
+   "log_axis": 2,
+   "pie": 4
+  }
+ },
+ "q32": {
+  "wrong": 35,
+  "conc": 27,
+  "ties": 5,
+  "unan": 6,
+  "share": 0.7714285714285715,
+  "share_no_ties": 0.7333333333333333,
+  "fam": {
+   "line": 7,
+   "grouped_bar": 10,
+   "scatter": 8,
+   "bar": 1,
+   "pie": 1
+  }
+ },
+ "shared": [
+  "v4:scatter-comparison-281d7db351edc655",
+  "v4:scatter-comparison-3ff1275435c7504a",
+  "v4:scatter-extremum-dff96c085180ba27",
+  "v5:bar-extremum-89e88fa996c662c1",
+  "v5:grouped_bar-comparison-3dce360630a54ee5",
+  "v5:grouped_bar-comparison-7b1ec41bc7a8f53f",
+  "v5:grouped_bar-comparison-c4566a4e6ba12a5f",
+  "v5:line-comparison-93dfc42783335fa5",
+  "v5:line-extremum-670f3ac847c39818",
+  "v5:line-trend_sign-fa4afa7a60307920",
+  "v5:scatter-extremum-a27f5608515e43ee",
+  "v5:scatter-extremum-de692b85e5353f5b",
+  "v6:grouped_bar-comparison-6ec90fdca6a7fcda",
+  "v6:line-trend_sign-38a0cbba46e61f2f",
+  "v6:line-trend_sign-4a3453b270b928ed",
+  "v6:line-trend_sign-8401bbf697a60d36",
+  "v6:line-trend_sign-e60ff0bacd99a300",
+  "v6:pie-extremum-b30523c5b240b44d",
+  "v6:scatter-comparison-58e4a1399283d2a9",
+  "v6:scatter-extremum-88bf0629239ec7e3"
+ ],
+ "n_distinct": 121,
+ "n_shared_rows": 81
+}
