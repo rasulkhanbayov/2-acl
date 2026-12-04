@@ -60,7 +60,7 @@ Fourteen instances only show that the pipeline runs. The scorer's summary statis
 | Analysis and figures (CPU) | numpy 2.2.6, matplotlib 3.10.9, scipy 1.15.3 | `requirements/analysis.txt` |
 | Rendering the chart images | matplotlib 3.10.9 for the original renderings and 3.11.2 for the regenerated ones (both read from the PNG metadata), plotly 5.24.1, kaleido 0.2.1 (kaleido 1.x is incompatible with plotly 5.x) | `requirements/rendering.txt` (the environment of the regenerated renderings, Python 3.14) |
 
-- **GPUs:** A100 80 GB. Qwen2.5-VL-32B runs on one GPU with `--mem=96000MB`.
+- **GPUs:** A100 80 GB. Qwen2.5-VL-32B runs on one GPU with `--mem=96000MB`. One job, Gemma-3-12B in `run_review_gpu.sh`, ran on an H200 with the same bf16 code.
 - **Gated model:** Gemma-3-12B is gated on the Hugging Face Hub. Accept its license, then run `export HF_TOKEN=...` before `sbatch`.
 - **Model licenses:** Qwen2.5-VL-7B/32B Apache-2.0, Qwen2.5-VL-3B Qwen Research License, InternVL2-8B MIT, Gemma-3-12B Gemma Terms of Use.
 
@@ -87,6 +87,7 @@ All commands run from the repository root.
 | Qwen2.5-VL-32B | `slurm/run_32b.sh`, `slurm/run_pixel_q32.sh` |
 | Token log-probabilities, P(True) with the question, strong pixel arm, real data, PlotQA images | `slurm/run_audit_gpu.sh <3b\|7b\|internvl\|m4\|q32>` |
 | Re-run of the renderings affected by the tick-locator fix | `slurm/run_fixtick.sh <model>` |
+| B3 samples at temperature 1.0, P(True) for the aggregated answer, standard verbalized confidence | `slurm/run_review_gpu.sh <model>` (runs `compute_review_signals.py`) |
 
 Then assemble the final pools on CPU:
 
@@ -108,6 +109,7 @@ python3 splice_fixtick.py 3b 7b internvl m4 q32
 | Families without value labels; ties and clustering of concentrated errors; the axis-from-zero quirk | `NB=2000 python3 analysis/review_nolabel.py`, `NB=10 python3 analysis/review_concentrated.py`, `NB=10 python3 analysis/audit_axiszero.py` |
 | Labels against library on their common instances (paired) | `NB=5000 python3 analysis/paired_factor_test.py` (`DRAWS=20 NB=2000` for the sensitivity check) |
 | B3 and semantic entropy scored against their own self-consistency answer | `NB=5000 python3 analysis/rescore_sc_target.py` |
+| B3 and semantic entropy at temperature 1.0, P(True) for the aggregated answer, standard verbalized confidence | `NB=5000 python3 analysis/analyze_review_gpu.py` |
 | Human answerability audit | `analysis/A1_detail.json`, `analysis/score_A1.json` (scored by `analysis/score_A1.py`) |
 
 **4. Figures.**
