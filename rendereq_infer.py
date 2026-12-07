@@ -209,6 +209,15 @@ class _HFEngine:
 
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
         self.model_id = model_id
+        # Extra chat-template arguments for the generic path (2026-12-04, red-flag m4). EXAONE 4.5 thinks by
+        # default; enable_thinking=False selects its non-reasoning mode, matching the one-line answer protocol.
+        # Empty for every other model, so earlier runs are unchanged. Override with RENDEREQ_CHAT_KWARGS='{...}'.
+        if os.environ.get("RENDEREQ_CHAT_KWARGS"):
+            self.chat_template_kwargs = json.loads(os.environ["RENDEREQ_CHAT_KWARGS"])
+        else:
+            self.chat_template_kwargs = {"enable_thinking": False} if "EXAONE" in model_id else {}
+        if self.chat_template_kwargs:
+            print(f"[engine] chat template kwargs: {self.chat_template_kwargs}")
         quant_note = " [4-bit]" if load_in_4bit else ""
         print(f"[engine] loading {model_id} via HF transformers on {self.device}{quant_note} ...")
 
@@ -408,7 +417,7 @@ class _HFEngine:
         ]}]
         inputs = self.processor.apply_chat_template(
             messages, add_generation_prompt=True, tokenize=True,
-            return_dict=True, return_tensors="pt",
+            return_dict=True, return_tensors="pt", **self.chat_template_kwargs,
         )
         device = next(self.model.parameters()).device
         return inputs.to(device, dtype=torch.bfloat16)
@@ -737,6 +746,102 @@ class _HFEngine:
         exp_vals = {c: math.exp(lp - max_lp) for c, lp in cand_logprobs.items()}
         total = sum(exp_vals.values())
         return {c: (v / total if total > 0 else 0.0) for c, v in exp_vals.items()}
+
+    def generate_token_agg(self, text: str, image_paths: List[str], max_new_tokens: int = 64):
+        """Token-level aggregation over views (red-flag m3, 2026-12-04), as TTAug in Kaya et al. (ICLR 2026,
+        Eq. 1-3): the K views are decoded jointly; at every step each view's next-token distribution is
+        computed, the K softmax distributions are averaged uniformly, and the argmax of the average is
+        appended to every view's sequence (greedy, one shared continuation). Here the views are the K
+        renderings of an instance (or the K pixel augmentations of rendering 0), all with the same prompt.
+        Implemented as one batched generate() call with a logits processor that replaces every row's scores
+        by the log of the batch-averaged probabilities, so all rows pick the same token and stop together.
+        Returns (raw_text, info) with info = {"chosen_logprob": [log p_bar(chosen) per step]}."""
+        import torch
+        from transformers import LogitsProcessor, LogitsProcessorList
+
+        class _AvgProb(LogitsProcessor):
+            def __init__(self):
+                self.chosen = []
+
+            def __call__(self, input_ids, scores):
+                p = torch.softmax(scores.float(), dim=-1).mean(dim=0, keepdim=True)
+                self.chosen.append(float(torch.log(p.max())))
+                return torch.log(p.clamp_min(1e-30)).expand_as(scores).to(scores.dtype)
+
+        proc = _AvgProb()
+        images = [load_image_pil(p) for p in image_paths]
+        K = len(images)
+        gen = dict(max_new_tokens=max_new_tokens, do_sample=False, return_dict_in_generate=True,
+                   logits_processor=LogitsProcessorList([proc]))
+
+        if self.is_internvl:
+            import importlib
+            import torchvision.transforms as T
+            from torchvision.transforms.functional import InterpolationMode
+            transform = T.Compose([
+                T.Resize((448, 448), interpolation=InterpolationMode.BICUBIC),
+                T.ToTensor(),
+                T.Normalize(mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225)),
+            ])
+            device = next(self.model.parameters()).device
+            pixel_values = torch.stack([transform(im) for im in images]).to(device, dtype=torch.bfloat16)
+            conv_mod = importlib.import_module(
+                "transformers_modules.OpenGVLab.InternVL2_hyphen_8B"
+                ".6fb9ad6924f69424e57fab2ab061d707688f0296.conversation"
+            )
+            template = conv_mod.get_conv_template(self.model.template)
+            template.system_message = self.model.system_message
+            eos_token_id = self.tokenizer.convert_tokens_to_ids(template.sep.strip())
+            self.model.img_context_token_id = self.tokenizer.convert_tokens_to_ids("<IMG_CONTEXT>")
+            template.append_message(template.roles[0], f"<image>\n{text}")
+            template.append_message(template.roles[1], None)
+            query = template.get_prompt().replace(
+                "<image>", "<img>" + "<IMG_CONTEXT>" * self.model.num_image_token + "</img>", 1)
+            mi = self.tokenizer([query] * K, return_tensors="pt")     # identical prompts: no padding needed
+            with torch.no_grad():
+                out = self.model.generate(pixel_values=pixel_values, input_ids=mi["input_ids"].to(device),
+                                          attention_mask=mi["attention_mask"].to(device),
+                                          eos_token_id=eos_token_id, **gen)
+            seqs = out.sequences                                       # new tokens only (inputs_embeds path)
+            if not all(torch.equal(seqs[0], seqs[i]) for i in range(1, K)):
+                raise RuntimeError("token aggregation: views diverged")
+            raw = self.tokenizer.decode(seqs[0], skip_special_tokens=True).strip()
+            sep = template.sep.strip()
+            if sep in raw:
+                raw = raw.split(sep)[0].strip()
+            return raw, {"chosen_logprob": proc.chosen}
+
+        tok = self.processor.tokenizer if hasattr(self.processor, "tokenizer") else self.processor
+        old_side = getattr(tok, "padding_side", None)
+        tok.padding_side = "left"                                     # batched decoding needs left padding
+        try:
+            convs = [[{"role": "user", "content": [{"type": "image", "image": im},
+                                                   {"type": "text", "text": text}]}] for im in images]
+            if self.is_generic_vlm:
+                inputs = self.processor.apply_chat_template(
+                    convs, add_generation_prompt=True, tokenize=True, return_dict=True,
+                    return_tensors="pt", padding=True, **self.chat_template_kwargs)
+                device = next(self.model.parameters()).device
+                inputs = inputs.to(device, dtype=torch.bfloat16)
+            else:
+                from qwen_vl_utils import process_vision_info
+                prompts = [self.processor.apply_chat_template(c, tokenize=False, add_generation_prompt=True)
+                           for c in convs]
+                image_inputs, video_inputs = process_vision_info(convs)
+                inputs = self.processor(text=prompts, images=image_inputs, videos=video_inputs,
+                                        padding=True, return_tensors="pt").to(self.device)
+            if getattr(tok, "pad_token_id", None) is not None:
+                gen["pad_token_id"] = tok.pad_token_id
+            with torch.no_grad():
+                out = self.model.generate(**inputs, **gen)
+        finally:
+            if old_side is not None:
+                tok.padding_side = old_side
+        new = out.sequences[:, inputs["input_ids"].shape[1]:]
+        if not all(torch.equal(new[0], new[i]) for i in range(1, K)):
+            raise RuntimeError("token aggregation: views diverged")
+        raw = self.processor.decode(new[0], skip_special_tokens=True)
+        return raw, {"chosen_logprob": proc.chosen}
 
     def generate_first_token_logprobs(self, text: str, image_path: str, top_k: int = 20):
         """Token-level-aggregation proxy (rebuttal Experiment 7, ARR review

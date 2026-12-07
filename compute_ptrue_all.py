@@ -9,7 +9,7 @@ each rendering's own greedy answer on that rendering's image. Analysis uses
   mean(ptrue_q[0..7]) -> compute-matched P(True), 8 calls like REA
 Never reads the manifest's answer field.
 
-Usage (from render-equivalence/):
+Usage (from the repository root):
   python compute_ptrue_all.py --predictions results/v4_7b_merged/seed0.jsonl \
       --manifest data/rendeq_v4_merged/manifest.jsonl --model Qwen/Qwen2.5-VL-7B-Instruct \
       --out results/a3_v4_7b.jsonl

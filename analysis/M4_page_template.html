@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chart Reading Check</title>
+<style>
+/* VOICE: a quiet working tool for one careful reader; nothing competes with the chart.
+   IDEA: a reading bench, chart on the left, answer slip on the right, item strip below.
+   PICTURE: the chart under test is the picture.
+   COLOUR and TYPE: white and slate, one blue accent; system sans for text, mono for ids and answers.
+   LAYOUT: two columns above 820px, stacked below; same layout as the first annotator's page. */
+:root { color-scheme: light dark;
+  --bg: light-dark(#f4f6f9, #10141a); --surface: light-dark(#ffffff, #182029); --fg: light-dark(#1a2230, #e5eaf1);
+  --muted: light-dark(#5a6575, #9ba6b4); --line: light-dark(#d7dde6, #2a3441); --accent: light-dark(#2455c3, #7ea4ff);
+  --accent-fg: light-dark(#ffffff, #0d1420); --ok: light-dark(#1f7a4d, #66c896); --ok-soft: light-dark(#dcefe4, #173326);
+  --warn: light-dark(#9a4f00, #f2a654); --warn-soft: light-dark(#fbe9d4, #3a2812); --skip: light-dark(#e8ecf2, #222b36); }
+:root[data-theme=light] { color-scheme: light } :root[data-theme=dark] { color-scheme: dark }
+* { box-sizing: border-box; min-width: 0 }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif;
+  padding: 20px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); overflow-x: clip }
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 18px }
+header { display: grid; gap: 8px }
+h1 { font-size: 1.4rem; font-weight: 600; margin: 0; line-height: 1.15; text-wrap: balance }
+.lede { margin: 0; color: var(--muted); max-width: 74ch }
+.progress { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-variant-numeric: tabular-nums }
+.bar { flex: 1 1 240px; height: 8px; background: var(--skip); border-radius: 4px; overflow: hidden }
+.bar > span { display: block; height: 100%; width: 0; background: var(--ok); transition: width .3s }
+.banner { padding: 10px 14px; border-radius: 6px; background: var(--warn-soft); color: var(--warn) }
+.bench { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px; align-items: start }
+@media (max-width: 820px) { .bench { grid-template-columns: minmax(0, 1fr) } }
+.chart { background: #ffffff; border: 1px solid var(--line); border-radius: 8px; padding: 10px; display: flex; justify-content: center }
+.chart img { max-width: 100%; height: auto; display: block }
+form { display: grid; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px }
+.itemid { font: .85rem ui-monospace, Menlo, Consolas, monospace; color: var(--muted) }
+.question { font-size: 1.15rem; font-weight: 500; margin: 0; overflow-wrap: anywhere }
+label { display: grid; gap: 6px; font-weight: 500 }
+.hint { font-weight: 400; font-size: .85rem; color: var(--muted) }
+input[type=text], select { font: 16px ui-monospace, Menlo, Consolas, monospace; padding: 10px 12px; min-height: 44px; border: 1px solid var(--line);
+  border-radius: 6px; background: var(--bg); color: var(--fg); width: 100% }
+select { font-family: inherit }
+input[type=text]:disabled { opacity: .55 }
+.check { display: flex; gap: 10px; align-items: center; font-weight: 400; min-height: 44px }
+.check input { width: 20px; height: 20px }
+.actions, .tools { display: flex; gap: 10px; flex-wrap: wrap }
+button { font-weight: 500; font-size: .95rem; font-family: inherit; border-radius: 6px; padding: 10px 16px; min-height: 44px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); color: var(--fg) }
+button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent) }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+.status { min-height: 1.4em; font-size: .9rem; color: var(--muted) }
+.status.err { color: var(--warn) }
+.saved { font-size: .85rem; color: var(--ok) }
+nav { display: grid; gap: 8px }
+nav h2 { font-size: .9rem; color: var(--muted); margin: 0; font-weight: 600 }
+.strip { display: flex; flex-wrap: wrap; gap: 4px }
+.strip button { font: .75rem ui-monospace, Menlo, Consolas, monospace; padding: 0; width: 40px; min-height: 28px; height: 28px; background: var(--skip); border: 1px solid transparent }
+.strip button.done { background: var(--ok-soft); color: var(--ok) }
+.strip button.cant { background: var(--warn-soft); color: var(--warn) }
+.strip button.here { border-color: var(--accent) }
+.done-note { padding: 14px; border-radius: 8px; background: var(--ok-soft); color: var(--ok) }
+.local { display: grid; gap: 8px; padding: 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface) }
+.local p { margin: 0; color: var(--muted); font-size: .92rem }
+@media (prefers-reduced-motion: reduce) { .bar > span { transition: none } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Chart Reading Check</h1>
+    <p class="lede">Answer each question from the chart alone, without looking anything up. Type labels exactly as they appear on the chart, and answer trend questions with increasing or decreasing. If the chart does not let you answer, tick the box and pick the reason that fits best. A few charts show the same data twice, so answer each one on its own. There are __N_ITEMS__ charts, about 80 minutes in total. Your answers are saved as you go, so you can stop and come back.</p>
+    <div class="progress"><span id="count">0 of 0 answered</span><div class="bar" aria-hidden="true"><span id="fill"></span></div></div>
+    <div class="banner" id="banner" hidden></div>
+  </header>
+
+  <section class="bench" aria-live="polite">
+    <div class="chart"><img id="img" alt="Chart for the current question" src=""></div>
+    <form id="form" autocomplete="off">
+      <div class="itemid" id="itemid">Loading items</div>
+      <p class="question" id="question"></p>
+      <label for="ans">Your answer <span class="hint">(a label as written on the chart, or increasing / decreasing)</span>
+        <input type="text" id="ans">
+      </label>
+      <label class="check" for="cant"><input type="checkbox" id="cant"> Can't answer from the chart</label>
+      <label for="why" id="whyWrap" hidden>Why not?
+        <select id="why">
+          <option value="">Pick a reason</option>
+          <option value="unreadable">Labels or text can't be read</option>
+          <option value="tie">Two or more answers look equally right</option>
+          <option value="mismatch">The question doesn't fit the chart</option>
+          <option value="other">Something else (add a note)</option>
+        </select>
+      </label>
+      <label for="note">Note <span class="hint">(optional)</span><input type="text" id="note" maxlength="200"></label>
+      <div class="actions">
+        <button type="submit" class="primary" id="save">Save and next</button>
+        <button type="button" id="prev">Previous</button>
+        <button type="button" id="skip">Skip for now</button>
+      </div>
+      <div class="saved" id="savedNote" hidden></div>
+      <div class="status" id="status"></div>
+    </form>
+  </section>
+  <div class="done-note" id="doneNote" hidden>Every item has an answer. Thank you. You can still change any answer by picking it below.</div>
+
+  <div class="local" id="local" hidden>
+    <p>This copy saves your answers in this browser only. When you finish, or before you switch computers, press Download answers and send the file back. Load answers restores a downloaded file.</p>
+    <div class="tools">
+      <button type="button" id="download">Download answers</button>
+      <button type="button" id="load">Load answers</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+  </div>
+
+  <nav aria-label="Items">
+    <h2>Items</h2>
+    <div class="strip" id="strip"></div>
+  </nav>
+</div>
+
+<script id="items" type="application/json">__ITEMS_JSON__</script>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const LKEY = "m4-answers-v1", IKEY = "m4-idx";
+  const S = { items: [], answers: {}, idx: 0, mode: "pending", db: null, uid: null, started: false, positioned: false, local: true };
+  const remember = (i) => { try { localStorage.setItem(IKEY, String(i)); } catch (e) {} };
+  const recalled = () => { try { return parseInt(localStorage.getItem(IKEY) || "", 10); } catch (e) { return NaN; } };
+  const status = (msg, err) => { const s = $("status"); s.textContent = msg || ""; s.classList.toggle("err", !!err); };
+  const banner = (msg) => { const b = $("banner"); b.textContent = msg || ""; b.hidden = !msg; };
+  const clean = (v) => ({ a: String((v && v.a) || ""), u: !!(v && v.u), r: String((v && v.r) || ""), n: String((v && v.n) || ""), t: Number((v && v.t) || 0) });
+
+  function persistLocal() {
+    try { localStorage.setItem(LKEY, JSON.stringify(S.answers)); S.local = true; }
+    catch (e) { S.local = false; banner("This browser does not keep data for this file. Press Download answers often, so nothing is lost."); }
+  }
+
+  function renderProgress() {
+    const n = S.items.length, d = S.items.filter((it) => S.answers[it.id]).length;
+    $("count").textContent = `${d} of ${n} answered`;
+    $("fill").style.width = n ? `${(100 * d / n).toFixed(1)}%` : "0";
+    $("doneNote").hidden = !(n && d === n);
+    if (n && d === n && S.mode === "local") $("doneNote").textContent = "Every item has an answer. Thank you. Please press Download answers and send the file back.";
+  }
+
+  function renderStrip() {
+    const strip = $("strip"); strip.textContent = "";
+    S.items.forEach((it, i) => {
+      const b = document.createElement("button"), a = S.answers[it.id];
+      b.type = "button"; b.textContent = String(i + 1);
+      if (a) b.classList.add(a.u ? "cant" : "done");
+      if (i === S.idx) b.classList.add("here");
+      b.setAttribute("aria-label", `Item ${i + 1}${a ? (a.u ? ", marked can't answer" : ", answered") : ""}`);
+      b.addEventListener("click", () => show(i));
+      strip.appendChild(b);
+    });
+    renderProgress();
+  }
+
+  function syncCant() { const c = $("cant").checked; $("ans").disabled = c; $("whyWrap").hidden = !c; }
+
+  function show(i) {
+    if (!S.items.length) return;
+    S.idx = Math.max(0, Math.min(i, S.items.length - 1)); remember(S.idx);
+    const it = S.items[S.idx], a = S.answers[it.id];
+    $("img").src = it.img; $("itemid").textContent = `Item ${S.idx + 1} of ${S.items.length}`;
+    $("question").textContent = it.q;
+    $("ans").value = a && !a.u ? a.a : ""; $("cant").checked = !!(a && a.u); $("why").value = a ? a.r : ""; $("note").value = a ? a.n : "";
+    syncCant();
+    $("savedNote").hidden = !a; $("savedNote").textContent = a ? (a.u ? "Saved as can't answer." : "Saved.") : "";
+    status(""); renderStrip(); $("ans").focus({ preventScroll: true });
+  }
+
+  function nextOpen(from) {
+    const n = S.items.length;
+    for (let k = 1; k <= n; k++) { const j = (from + k) % n; if (!S.answers[S.items[j].id]) return j; }
+    return Math.min(from + 1, n - 1);
+  }
+
+  async function save(ev) {
+    ev.preventDefault();
+    const it = S.items[S.idx]; if (!it) return;
+    const cant = $("cant").checked, val = $("ans").value.trim(), why = $("why").value, note = $("note").value.trim();
+    if (!cant && !val) { status("Type an answer, or tick Can't answer from the chart.", true); return; }
+    if (cant && !why) { status("Pick a reason, or untick the box.", true); return; }
+    if (cant && why === "other" && !note) { status("Add a short note for Something else.", true); return; }
+    const rec = { a: cant ? "" : val, u: cant, r: cant ? why : "", n: note, t: Date.now() };
+    if (S.mode === "local") {
+      S.answers[it.id] = rec; persistLocal(); show(nextOpen(S.idx)); return;
+    }
+    if (S.mode !== "db") { status("Saving is not available here. Open the page signed in on claude.ai, with Contributor access.", true); return; }
+    $("save").disabled = true; status("Saving");
+    try {
+      await S.db.doc(`answers/${S.uid}/items/${it.id}`).set(rec);
+      S.answers[it.id] = rec;
+      if (!S.started) { S.started = true; try { await S.db.doc(`answers/${S.uid}`).set({ started: Date.now(), kit: "M4" }); } catch (e) {} }
+      status(""); show(nextOpen(S.idx));
+    } catch (e) {
+      status(`Could not save (${(e && e.code) || "error"}). Check your connection and access, then press Save again.`, true);
+    } finally { $("save").disabled = false; }
+  }
+
+  function download() {
+    const body = JSON.stringify({ kit: "M4-chart-reading-check", exported: Date.now(), n_items: S.items.length, answers: S.answers }, null, 1);
+    const url = URL.createObjectURL(new Blob([body], { type: "application/json" }));
+    const a = document.createElement("a"); a.href = url; a.download = "chart_reading_answers.json";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+    status("Downloaded chart_reading_answers.json.");
+  }
+
+  function loadFile(file) {
+    const fr = new FileReader();
+    fr.onload = () => {
+      try {
+        const got = JSON.parse(String(fr.result)).answers || {}; const ids = new Set(S.items.map((it) => it.id)); let k = 0;
+        Object.entries(got).forEach(([id, v]) => { if (ids.has(id)) { S.answers[id] = clean(v); k++; } });
+        persistLocal(); show(nextOpen(-1)); status(`Loaded ${k} answers.`);
+      } catch (e) { status("That file could not be read. Pick the chart_reading_answers.json you downloaded.", true); }
+    };
+    fr.readAsText(file);
+  }
+
+  $("form").addEventListener("submit", save);
+  $("cant").addEventListener("change", syncCant);
+  $("prev").addEventListener("click", () => show(S.idx - 1));
+  $("skip").addEventListener("click", () => show(nextOpen(S.idx)));
+  $("download").addEventListener("click", download);
+  $("load").addEventListener("click", () => $("file").click());
+  $("file").addEventListener("change", (e) => { const f = e.target.files && e.target.files[0]; if (f) loadFile(f); e.target.value = ""; });
+
+  try { S.items = JSON.parse($("items").textContent); } catch (e) { status("The item list did not load. Reload the page.", true); }
+  const r0 = recalled(); show(isFinite(r0) ? r0 : 0);
+
+  const use = window.claude && window.claude.use;
+  if (!use) {
+    S.mode = "local"; $("local").hidden = false;
+    try { const v = JSON.parse(localStorage.getItem(LKEY) || "{}"); Object.entries(v).forEach(([id, x]) => { S.answers[id] = clean(x); }); }
+    catch (e) { persistLocal(); }
+    renderStrip();
+  } else {
+    (async () => {
+      const [db, user] = await Promise.all([use("db"), use("user")]);
+      if (!db || !user) { S.mode = "none"; banner("Saving needs you to be signed in on claude.ai with Contributor access. You can look through the items, but answers won't be saved."); return; }
+      const uid = await user.id();
+      if (!uid) { S.mode = "none"; banner("Saving needs you to be signed in. You can look through the items, but answers won't be saved."); return; }
+      S.db = db; S.uid = uid; S.mode = "db";
+      const slow = setTimeout(() => status("Still loading your saved answers"), 10000);
+      db.collection(`answers/${uid}/items`).onSnapshot((snap) => {
+        clearTimeout(slow);
+        snap.docs.forEach((d) => { const v = d.data(); if (v) S.answers[d.id] = clean(v); });
+        if ($("status").textContent === "Still loading your saved answers") status("");
+        if (!S.positioned && S.items.length) { S.positioned = true; const r = recalled(); show(isFinite(r) ? r : nextOpen(-1)); }
+        else renderStrip();
+      }, (e) => { clearTimeout(slow); status(`Saved answers could not be loaded (${(e && e.code) || "error"}). Reload the page.`, true); });
+    })();
+  }
+}
+</script>
+</body>
+</html>

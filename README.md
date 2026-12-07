@@ -19,6 +19,8 @@ Both are scored against the exact key. The repository contains:
 |---|---|
 | `rendeq_generator.py` | The generator: data → question → exact answer and intermediate reads → K styled renderings (matplotlib and plotly), with self-checks |
 | `rendereq_infer.py`, `rendereq_baselines.py`, `score_predictions.py`, `rendereq_metrics.py` | Inference (greedy, at most 64 new tokens), baselines B1–B6, scoring, metrics |
+| `build_oos_paired.py`, `compute_token_agg.py` | Out-of-style split on the paper's own instances, and token-level aggregation over the eight views |
+| `retry_truncated.py` | Regenerates the answers that hit the 64-token cap with a larger cap (used for EXAONE-4.5-33B, 256 tokens) |
 | `compute_ptrue_all.py`, `compute_semantic_entropy.py`, `rea_b1_combined.py` | P(True) with the question shown, semantic entropy, the REA+B1 combination |
 | `build_real_data_anchor.py`, `prepare_plotqa_original.py` | Real-data check from PlotQA tables, and PlotQA's own images |
 | `build_augmentation_baseline.py`, `build_strong_augmentation.py` | Mild and strong pixel-augmentation arms |
@@ -56,7 +58,7 @@ Fourteen instances only show that the pipeline runs. The scorer's summary statis
 | Purpose | Key versions | Package list |
 |---|---|---|
 | Inference: Qwen2.5-VL 3B/7B/32B, InternVL2-8B, all baselines | Python 3.10, torch 2.5.1+cu121, transformers 5.14.1, accelerate 1.14.0, qwen-vl-utils 0.0.14 | `requirements/inference.txt` |
-| Inference: Gemma-3-12B (needs torch ≥ 2.6) | as above, torch 2.6.0+cu124 | `requirements/inference_gemma3.txt` |
+| Inference: Gemma-3-12B and EXAONE-4.5-33B (need torch ≥ 2.6) | as above, torch 2.6.0+cu124 | `requirements/inference_gemma3.txt` |
 | Analysis and figures (CPU) | numpy 2.2.6, matplotlib 3.10.9, scipy 1.15.3 | `requirements/analysis.txt` |
 | Rendering the chart images | matplotlib 3.10.9 for the original renderings and 3.11.2 for the regenerated ones (both read from the PNG metadata), plotly 5.24.1, kaleido 0.2.1 (kaleido 1.x is incompatible with plotly 5.x) | `requirements/rendering.txt` (the environment of the regenerated renderings, Python 3.14) |
 
@@ -77,6 +79,7 @@ All commands run from the repository root.
 | PlotQA's own images (285 instances) | `prepare_plotqa_original.py` | — |
 | Mild pixel arm | `build_augmentation_baseline.py` | 200 |
 | Strong pixel arm | `build_strong_augmentation.py` | 300 |
+| Out-of-style split (dark theme held out, and dark theme only) | `build_oos_paired.py --v v4` (v5, v6 likewise) | replays 0, 1, 2 |
 
 **2. GPU jobs** (one per model where a model key is taken). Each script's header lists its outputs.
 
@@ -88,6 +91,8 @@ All commands run from the repository root.
 | Token log-probabilities, P(True) with the question, strong pixel arm, real data, PlotQA images | `slurm/run_audit_gpu.sh <3b\|7b\|internvl\|m4\|q32>` |
 | Re-run of the renderings affected by the tick-locator fix | `slurm/run_fixtick.sh <model>` |
 | B3 samples at temperature 1.0, P(True) for the aggregated answer, standard verbalized confidence | `slurm/run_review_gpu.sh <model>` (runs `compute_review_signals.py`) |
+| Out-of-style split and token-level aggregation | `slurm/run_m2m3.sh <model>` |
+| EXAONE-4.5-33B: main, pixel arm, P(True), then the 256-token re-run of cut-off answers (model key `ex256`) | `slurm/run_exaone.sh main`, `pixel`, `ptrue`, `retry` |
 
 Then assemble the final pools on CPU:
 
@@ -111,6 +116,9 @@ python3 splice_fixtick.py 3b 7b internvl m4 q32
 | B3 and semantic entropy scored against their own self-consistency answer | `NB=5000 python3 analysis/rescore_sc_target.py` |
 | B3 and semantic entropy at temperature 1.0, P(True) for the aggregated answer, standard verbalized confidence | `NB=5000 python3 analysis/analyze_review_gpu.py` |
 | Human answerability audit | `analysis/A1_detail.json`, `analysis/score_A1.json` (scored by `analysis/score_A1.py`) |
+| Out-of-style split and token-level aggregation (App. N) | `NB=5000 python3 analysis/analyze_m2_oos.py`, `NB=5000 python3 analysis/analyze_m3_tokagg.py` |
+| EXAONE-4.5-33B (App. O) | `MODELS="ex256 ex" NB=5000 python3 analysis/analyze_m4_exaone.py`, `MODELS="ex256" NB=5000 python3 analysis/analyze_m4_robust.py`, `MODELS="ex256" NB=5000 OUT_JSON=analysis/m4_splithalf.json python3 analysis/audit_splithalf.py`, and `MODELS="ex256" NB=5000 OUTNAME=recompute_merged_ex256.json python3 analysis/recompute_merged.py` for every other section |
+| Second blind reading of every concentrated error (App. M) | `analysis/M4_detail.json` (items, answers, outcome per item), `analysis/score_M4.json` (scored by `analysis/score_M4.py`). The analysis plan and decision rule, fixed before any answer, are in `analysis/M4_PLAN.md`. The page was built by `analysis/build_M4_kit.py` from `analysis/M4_page_template.html` |
 
 **4. Figures.**
 

@@ -40,7 +40,7 @@ NB_SMALL = min(NB, 2000)
 UNP = "__UNPARSEABLE__"
 TAU, EPS = 0.05, 1e-9
 MODELS = [m for m in os.environ.get("MODELS", "7b 3b internvl m4").split()]
-MN = {"7b": "Qwen2.5-VL-7B", "3b": "Qwen2.5-VL-3B", "internvl": "InternVL2-8B", "m4": "Gemma-3-12B", "q32": "Qwen2.5-VL-32B"}
+MN = {"7b": "Qwen2.5-VL-7B", "3b": "Qwen2.5-VL-3B", "internvl": "InternVL2-8B", "m4": "Gemma-3-12B", "q32": "Qwen2.5-VL-32B", "ex": "EXAONE-4.5-33B", "ex256": "EXAONE-4.5-33B"}
 VS = ["v4", "v5", "v6"]
 SUF = os.environ.get("SUFFIX", "_merged")
 OUT = {"meta": dict(NB=NB, models=MODELS, suffix=SUF)}

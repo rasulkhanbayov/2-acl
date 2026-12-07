@@ -1,0 +1,7355 @@
+{
+ "meta": {
+  "seed": 2030,
+  "n": 190,
+  "strata": {
+   "conc": 121,
+   "control": 49,
+   "conc2": 20
+  },
+  "totals": {
+   "7b": {
+    "wrong": 39,
+    "conc": 29,
+    "ties": 5
+   },
+   "3b": {
+    "wrong": 74,
+    "conc": 54,
+    "ties": 5
+   },
+   "internvl": {
+    "wrong": 93,
+    "conc": 58,
+    "ties": 13
+   },
+   "m4": {
+    "wrong": 92,
+    "conc": 48,
+    "ties": 11
+   },
+   "q32": {
+    "wrong": 35,
+    "conc": 27,
+    "ties": 5
+   }
+  },
+  "models": [
+   "7b",
+   "3b",
+   "internvl",
+   "m4",
+   "q32"
+  ]
+ },
+ "items": [
+  {
+   "i": "m001",
+   "stratum": "conc",
+   "pid": "v5:scatter-comparison-39c6eb01a69a49ca",
+   "rendering": 1,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P5",
+   "ans": "P5",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p0",
+     "tie": false
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m002",
+   "stratum": "conc",
+   "pid": "v5:line-comparison-99ec635707f73456",
+   "rendering": 6,
+   "fam": "line",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [
+    "near"
+   ],
+   "shared": false,
+   "truth": "Gamma",
+   "ans": "Beta",
+   "cant": false,
+   "reason": "",
+   "cls": "models",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "beta",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m003",
+   "stratum": "conc",
+   "pid": "v4:scatter-comparison-af1cb967b754d948",
+   "rendering": 4,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P3",
+   "ans": "P3",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p5",
+     "tie": false
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "p5",
+     "tie": false
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m004",
+   "stratum": "conc",
+   "pid": "v5:scatter-comparison-714af2fa85c7a732",
+   "rendering": 3,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P6",
+   "ans": "P6",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p4",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m005",
+   "stratum": "conc",
+   "pid": "v4:scatter-extremum-51e78026f62754c0",
+   "rendering": 4,
+   "fam": "scatter",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P1",
+   "ans": "P1",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p3",
+     "tie": false
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m006",
+   "stratum": "conc",
+   "pid": "v6:line-extremum-9b654447d745ad22",
+   "rendering": 1,
+   "fam": "line",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Epsilon",
+   "ans": "Epsilon",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "theta",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "theta",
+     "tie": false
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m007",
+   "stratum": "conc",
+   "pid": "v6:scatter-extremum-ad2ef1129f786f28",
+   "rendering": 5,
+   "fam": "scatter",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P5",
+   "ans": "P5",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "p4",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p7",
+     "tie": false
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m008",
+   "stratum": "control",
+   "pid": "v4:log_axis-comparison-16cf57e1cf2a6d6d",
+   "rendering": 7,
+   "fam": "log_axis",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Q4",
+   "ans": "Q4",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q169",
+   "a1_answer": "Q4",
+   "a1_cant": false
+  },
+  {
+   "i": "m009",
+   "stratum": "conc",
+   "pid": "v5:scatter-comparison-4568668386ce5c26",
+   "rendering": 1,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P7",
+   "ans": "P7",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p5",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p5",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m010",
+   "stratum": "conc",
+   "pid": "v5:grouped_bar-comparison-c4566a4e6ba12a5f",
+   "rendering": 2,
+   "fam": "grouped_bar",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "Site C",
+   "ans": "Site C",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "west",
+     "tie": false
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "west",
+     "tie": false
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "west",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m011",
+   "stratum": "control",
+   "pid": "v6:grouped_bar-extremum-4d2d5772d31f2023",
+   "rendering": 3,
+   "fam": "grouped_bar",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Site C",
+   "ans": "Site C",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q171",
+   "a1_answer": "Site C",
+   "a1_cant": false
+  },
+  {
+   "i": "m012",
+   "stratum": "control",
+   "pid": "v5:bar-extremum-0b1e0e92c9b32d2d",
+   "rendering": 1,
+   "fam": "bar",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Site C",
+   "ans": "Site C",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q015",
+   "a1_answer": "Site C",
+   "a1_cant": false
+  },
+  {
+   "i": "m013",
+   "stratum": "conc",
+   "pid": "v5:line-comparison-93dfc42783335fa5",
+   "rendering": 0,
+   "fam": "line",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "Gamma",
+   "ans": "Gamma",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "kappa",
+     "tie": true
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "kappa",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "kappa",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m014",
+   "stratum": "conc",
+   "pid": "v6:grouped_bar-comparison-38289565698882e3",
+   "rendering": 5,
+   "fam": "grouped_bar",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Q2",
+   "ans": "Q2",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "site b",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m015",
+   "stratum": "conc",
+   "pid": "v5:scatter-extremum-a27f5608515e43ee",
+   "rendering": 1,
+   "fam": "scatter",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "P3",
+   "ans": "P3",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p5",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p5",
+     "tie": false
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "p5",
+     "tie": false
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "p5",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m016",
+   "stratum": "conc",
+   "pid": "v4:scatter-comparison-3a678db4055b4132",
+   "rendering": 1,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P1",
+   "ans": "P5",
+   "cant": false,
+   "reason": "",
+   "cls": "other",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p3",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p3",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m017",
+   "stratum": "conc",
+   "pid": "v6:grouped_bar-extremum-481448100d58a67c",
+   "rendering": 0,
+   "fam": "grouped_bar",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Q2",
+   "ans": "Q2",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "diffuse",
+     "wrong": "west"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "west",
+     "tie": false
+    },
+    "m4": {
+     "s": "diffuse",
+     "wrong": "west"
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "west",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m018",
+   "stratum": "control",
+   "pid": "v6:pie-extremum-f9887b6739b4de7b",
+   "rendering": 7,
+   "fam": "pie",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Site D",
+   "ans": "Site D",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q130",
+   "a1_answer": "Site D",
+   "a1_cant": false
+  },
+  {
+   "i": "m019",
+   "stratum": "conc",
+   "pid": "v6:pie-extremum-8d8b6c91be3811c0",
+   "rendering": 7,
+   "fam": "pie",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Q4",
+   "ans": "Q4",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "west",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m020",
+   "stratum": "conc",
+   "pid": "v5:grouped_bar-comparison-3dce360630a54ee5",
+   "rendering": 0,
+   "fam": "grouped_bar",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [
+    "near"
+   ],
+   "shared": true,
+   "truth": "Q4",
+   "ans": "Site D",
+   "cant": false,
+   "reason": "",
+   "cls": "models",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "site d",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "site d",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "site d",
+     "tie": false
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "site d",
+     "tie": false
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "site d",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m021",
+   "stratum": "conc",
+   "pid": "v5:line-comparison-4bebaaddf58427eb",
+   "rendering": 6,
+   "fam": "line",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Delta",
+   "ans": "Delta",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "mu",
+     "tie": true
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m022",
+   "stratum": "control",
+   "pid": "v5:scatter-extremum-7d4db0c52ab284ca",
+   "rendering": 2,
+   "fam": "scatter",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P6",
+   "ans": "P6",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q163",
+   "a1_answer": "P6",
+   "a1_cant": false
+  },
+  {
+   "i": "m023",
+   "stratum": "conc",
+   "pid": "v6:pie-extremum-b30523c5b240b44d",
+   "rendering": 1,
+   "fam": "pie",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [
+    "tie"
+   ],
+   "shared": true,
+   "truth": "Site B",
+   "ans": "",
+   "cant": true,
+   "reason": "tie",
+   "cls": "cant:tie",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "east",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "east",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "east",
+     "tie": false
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "east",
+     "tie": false
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "east",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m024",
+   "stratum": "conc",
+   "pid": "v4:grouped_bar-comparison-d6f54a0ca01f4e14",
+   "rendering": 0,
+   "fam": "grouped_bar",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "North",
+   "ans": "North",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "east",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "east",
+     "tie": false
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m025",
+   "stratum": "conc",
+   "pid": "v6:line-trend_sign-4a3453b270b928ed",
+   "rendering": 6,
+   "fam": "line",
+   "qt": "trend_sign",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "increasing",
+   "ans": "increasing",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m026",
+   "stratum": "conc",
+   "pid": "v5:scatter-extremum-f2844c3b89b3f965",
+   "rendering": 3,
+   "fam": "scatter",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P2",
+   "ans": "P2",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p0",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m027",
+   "stratum": "conc",
+   "pid": "v6:pie-extremum-b474b8f0c735dfd0",
+   "rendering": 5,
+   "fam": "pie",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [
+    "near"
+   ],
+   "shared": false,
+   "truth": "Q3",
+   "ans": "Q3",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "site d",
+     "tie": false
+    },
+    "internvl": {
+     "s": "diffuse",
+     "wrong": "site b"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m028",
+   "stratum": "conc",
+   "pid": "v6:scatter-extremum-3921d12f4d96f683",
+   "rendering": 7,
+   "fam": "scatter",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P4",
+   "ans": "P4",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "diffuse",
+     "wrong": "p1"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "p1",
+     "tie": false
+    },
+    "q32": {
+     "s": "diffuse",
+     "wrong": "p1"
+    }
+   }
+  },
+  {
+   "i": "m029",
+   "stratum": "conc",
+   "pid": "v4:scatter-comparison-5ac69fbb08a838b1",
+   "rendering": 6,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [
+    "near"
+   ],
+   "shared": false,
+   "truth": "P3",
+   "ans": "",
+   "cant": true,
+   "reason": "tie",
+   "cls": "cant:tie",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "p6",
+     "tie": false
+    },
+    "3b": {
+     "s": "diffuse",
+     "wrong": "p6"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p6",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m030",
+   "stratum": "control",
+   "pid": "v5:log_axis-extremum-8ffe49a48ff2e5f1",
+   "rendering": 3,
+   "fam": "log_axis",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Site A",
+   "ans": "Site A",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q028",
+   "a1_answer": "Site A",
+   "a1_cant": false
+  },
+  {
+   "i": "m031",
+   "stratum": "control",
+   "pid": "v6:pie-comparison-833cbabea87815fd",
+   "rendering": 7,
+   "fam": "pie",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Site C",
+   "ans": "Site C",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q138",
+   "a1_answer": "Site C",
+   "a1_cant": false
+  },
+  {
+   "i": "m032",
+   "stratum": "control",
+   "pid": "v6:grouped_bar-extremum-beb8667012871ee7",
+   "rendering": 4,
+   "fam": "grouped_bar",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [
+    "near"
+   ],
+   "shared": false,
+   "truth": "South",
+   "ans": "Q3",
+   "cant": false,
+   "reason": "",
+   "cls": "other",
+   "models": {
+    "7b": {
+     "s": "diffuse",
+     "wrong": "site a"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "diffuse",
+     "wrong": "site a"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q026",
+   "a1_answer": "South",
+   "a1_cant": false
+  },
+  {
+   "i": "m033",
+   "stratum": "conc",
+   "pid": "v6:stacked_bar-comparison-341d7313c979d28c",
+   "rendering": 1,
+   "fam": "stacked_bar",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Q2",
+   "ans": "Q2",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "site c",
+     "tie": true
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m034",
+   "stratum": "conc",
+   "pid": "v6:scatter-comparison-58e4a1399283d2a9",
+   "rendering": 3,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "P1",
+   "ans": "P1",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "p7",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p7",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p7",
+     "tie": false
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "p7",
+     "tie": false
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "p7",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m035",
+   "stratum": "conc2",
+   "pid": "v5:grouped_bar-comparison-7b1ec41bc7a8f53f",
+   "rendering": 0,
+   "fam": "grouped_bar",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "Site B",
+   "ans": "Site B",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "east",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "east",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "east",
+     "tie": false
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "east",
+     "tie": false
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "east",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m036",
+   "stratum": "conc",
+   "pid": "v5:line-trend_sign-fa4afa7a60307920",
+   "rendering": 4,
+   "fam": "line",
+   "qt": "trend_sign",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "increasing",
+   "ans": "increasing",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m037",
+   "stratum": "control",
+   "pid": "v6:bar-comparison-b0b73cf4dc9758ba",
+   "rendering": 2,
+   "fam": "bar",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Site C",
+   "ans": "Site C",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q019",
+   "a1_answer": "Q3",
+   "a1_cant": false
+  },
+  {
+   "i": "m038",
+   "stratum": "conc",
+   "pid": "v4:stacked_bar-extremum-3c3678b3d95e5119",
+   "rendering": 2,
+   "fam": "stacked_bar",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": true,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Site A",
+   "ans": "Site A",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "east",
+     "tie": true
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "diffuse",
+     "wrong": "mu"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m039",
+   "stratum": "control",
+   "pid": "v6:log_axis-comparison-4754a17b1559479b",
+   "rendering": 7,
+   "fam": "log_axis",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Q1",
+   "ans": "Q1",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q014",
+   "a1_answer": "Q1",
+   "a1_cant": false
+  },
+  {
+   "i": "m040",
+   "stratum": "control",
+   "pid": "v4:grouped_bar-comparison-5a02ba9d2c6fbccc",
+   "rendering": 2,
+   "fam": "grouped_bar",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Site D",
+   "ans": "Site D",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q158",
+   "a1_answer": "Site D",
+   "a1_cant": false
+  },
+  {
+   "i": "m041",
+   "stratum": "conc",
+   "pid": "v6:scatter-extremum-155448200635ff22",
+   "rendering": 4,
+   "fam": "scatter",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P4",
+   "ans": "P4",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "p0",
+     "tie": false
+    },
+    "3b": {
+     "s": "diffuse",
+     "wrong": "p0"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m042",
+   "stratum": "control",
+   "pid": "v6:log_axis-comparison-ebcf1ec2419111ee",
+   "rendering": 3,
+   "fam": "log_axis",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": true,
+   "key_flags": [],
+   "shared": false,
+   "truth": "East",
+   "ans": "East",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q124",
+   "a1_answer": "East",
+   "a1_cant": false
+  },
+  {
+   "i": "m043",
+   "stratum": "conc2",
+   "pid": "v4:scatter-comparison-281d7db351edc655",
+   "rendering": 3,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "P4",
+   "ans": "P4",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "p6",
+     "tie": true
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p6",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p6",
+     "tie": true
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "p6",
+     "tie": true
+    }
+   }
+  },
+  {
+   "i": "m044",
+   "stratum": "conc",
+   "pid": "v5:log_axis-comparison-6ff1e24beacb8970",
+   "rendering": 6,
+   "fam": "log_axis",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [
+    "near"
+   ],
+   "shared": false,
+   "truth": "Site A",
+   "ans": "Site A",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "east",
+     "tie": true
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m045",
+   "stratum": "conc",
+   "pid": "v6:scatter-comparison-6565b4f7477eca1b",
+   "rendering": 2,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P2",
+   "ans": "P2",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p6",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m046",
+   "stratum": "conc",
+   "pid": "v4:scatter-comparison-e15bcbc884e35ac5",
+   "rendering": 2,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [
+    "tie"
+   ],
+   "shared": false,
+   "truth": "P5",
+   "ans": "",
+   "cant": true,
+   "reason": "tie",
+   "cls": "cant:tie",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "p6",
+     "tie": false
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m047",
+   "stratum": "control",
+   "pid": "v6:bar-extremum-75a822571f27fa71",
+   "rendering": 5,
+   "fam": "bar",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Q1",
+   "ans": "Q1",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q072",
+   "a1_answer": "Q1",
+   "a1_cant": false
+  },
+  {
+   "i": "m048",
+   "stratum": "conc",
+   "pid": "v4:scatter-extremum-3aa7fb897c9a9f9a",
+   "rendering": 5,
+   "fam": "scatter",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P1",
+   "ans": "P1",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p5",
+     "tie": true
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m049",
+   "stratum": "conc2",
+   "pid": "v6:grouped_bar-comparison-6ec90fdca6a7fcda",
+   "rendering": 4,
+   "fam": "grouped_bar",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "Q1",
+   "ans": "Q1",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "q4",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "q4",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "q4",
+     "tie": false
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "q4",
+     "tie": false
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "q4",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m050",
+   "stratum": "control",
+   "pid": "v4:pie-comparison-0b587fabaea48ec7",
+   "rendering": 1,
+   "fam": "pie",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "West",
+   "ans": "West",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q136",
+   "a1_answer": "West",
+   "a1_cant": false
+  },
+  {
+   "i": "m051",
+   "stratum": "control",
+   "pid": "v5:scatter-comparison-369c37ce65eef53a",
+   "rendering": 2,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P3",
+   "ans": "P3",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q074",
+   "a1_answer": "P3",
+   "a1_cant": false
+  },
+  {
+   "i": "m052",
+   "stratum": "conc",
+   "pid": "v5:line-extremum-670f3ac847c39818",
+   "rendering": 3,
+   "fam": "line",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "Iota",
+   "ans": "Iota",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "alpha",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "alpha",
+     "tie": false
+    },
+    "internvl": {
+     "s": "diffuse",
+     "wrong": "alpha"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "alpha",
+     "tie": false
+    },
+    "q32": {
+     "s": "diffuse",
+     "wrong": "alpha"
+    }
+   }
+  },
+  {
+   "i": "m053",
+   "stratum": "conc",
+   "pid": "v4:scatter-comparison-3ff1275435c7504a",
+   "rendering": 5,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "P7",
+   "ans": "",
+   "cant": true,
+   "reason": "mismatch",
+   "cls": "cant:mismatch",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p3",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p3",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "p3",
+     "tie": true
+    }
+   }
+  },
+  {
+   "i": "m054",
+   "stratum": "control",
+   "pid": "v4:pie-comparison-b4ea0f9939c2a1ea",
+   "rendering": 7,
+   "fam": "pie",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Q4",
+   "ans": "Q4",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q068",
+   "a1_answer": "Q4",
+   "a1_cant": false
+  },
+  {
+   "i": "m055",
+   "stratum": "conc",
+   "pid": "v5:pie-extremum-eac8a142c3c800e8",
+   "rendering": 3,
+   "fam": "pie",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Q1",
+   "ans": "Q1",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "site a",
+     "tie": false
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m056",
+   "stratum": "conc",
+   "pid": "v4:scatter-comparison-91b2a97595c56aab",
+   "rendering": 5,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P6",
+   "ans": "P6",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p0",
+     "tie": false
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "p0",
+     "tie": false
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m057",
+   "stratum": "conc",
+   "pid": "v6:line-extremum-1e34421b6bf58c97",
+   "rendering": 4,
+   "fam": "line",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Lambda",
+   "ans": "Lambda",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "diffuse",
+     "wrong": "eta"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "diffuse",
+     "wrong": "eta"
+    },
+    "m4": {
+     "s": "diffuse",
+     "wrong": "eta"
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "eta",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m058",
+   "stratum": "conc",
+   "pid": "v6:scatter-comparison-4f3f150602e1faa8",
+   "rendering": 5,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P0",
+   "ans": "P0",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p3",
+     "tie": false
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m059",
+   "stratum": "conc",
+   "pid": "v5:scatter-comparison-48f0ed26ae804446",
+   "rendering": 0,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P6",
+   "ans": "P6",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "p3",
+     "tie": false
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "p3",
+     "tie": false
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m060",
+   "stratum": "conc",
+   "pid": "v6:grouped_bar-extremum-949a6b120e7d2ada",
+   "rendering": 6,
+   "fam": "grouped_bar",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Q2",
+   "ans": "Q2",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "diffuse",
+     "wrong": "iota"
+    },
+    "internvl": {
+     "s": "diffuse",
+     "wrong": "site c"
+    },
+    "m4": {
+     "s": "diffuse",
+     "wrong": "site c"
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "site c",
+     "tie": true
+    }
+   }
+  },
+  {
+   "i": "m061",
+   "stratum": "conc2",
+   "pid": "v6:scatter-comparison-58e4a1399283d2a9",
+   "rendering": 4,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "P1",
+   "ans": "P1",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "p7",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p7",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p7",
+     "tie": false
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "p7",
+     "tie": false
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "p7",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m062",
+   "stratum": "conc2",
+   "pid": "v6:pie-extremum-b30523c5b240b44d",
+   "rendering": 4,
+   "fam": "pie",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [
+    "tie"
+   ],
+   "shared": true,
+   "truth": "Site B",
+   "ans": "",
+   "cant": true,
+   "reason": "tie",
+   "cls": "cant:tie",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "east",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "east",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "east",
+     "tie": false
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "east",
+     "tie": false
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "east",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m063",
+   "stratum": "conc2",
+   "pid": "v6:line-trend_sign-38a0cbba46e61f2f",
+   "rendering": 5,
+   "fam": "line",
+   "qt": "trend_sign",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "increasing",
+   "ans": "increasing",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m064",
+   "stratum": "conc",
+   "pid": "v5:grouped_bar-extremum-f5c7b882e550e1d8",
+   "rendering": 3,
+   "fam": "grouped_bar",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": true,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Q1",
+   "ans": "Q1",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "north",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "north",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m065",
+   "stratum": "control",
+   "pid": "v4:bar-comparison-6a26ca9721c78c1a",
+   "rendering": 6,
+   "fam": "bar",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Site A",
+   "ans": "Site A",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q075",
+   "a1_answer": "Site A",
+   "a1_cant": false
+  },
+  {
+   "i": "m066",
+   "stratum": "conc",
+   "pid": "v5:stacked_bar-comparison-6f9d679988a0e7e7",
+   "rendering": 1,
+   "fam": "stacked_bar",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [
+    "near"
+   ],
+   "shared": false,
+   "truth": "Site C",
+   "ans": "Site C",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "site a",
+     "tie": false
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "site a",
+     "tie": true
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m067",
+   "stratum": "conc",
+   "pid": "v6:scatter-comparison-27e7bf16bb135477",
+   "rendering": 7,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P2",
+   "ans": "P2",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p7",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p7",
+     "tie": true
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m068",
+   "stratum": "conc",
+   "pid": "v4:scatter-comparison-9db94c5140bea315",
+   "rendering": 6,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P7",
+   "ans": "P7",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p4",
+     "tie": false
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m069",
+   "stratum": "conc",
+   "pid": "v5:scatter-comparison-7b58af59e5414f42",
+   "rendering": 2,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P7",
+   "ans": "P7",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p1",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p1",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m070",
+   "stratum": "control",
+   "pid": "v5:stacked_bar-comparison-833b24c8ba09d46d",
+   "rendering": 3,
+   "fam": "stacked_bar",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Site A",
+   "ans": "Site A",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q047",
+   "a1_answer": "Site A",
+   "a1_cant": false
+  },
+  {
+   "i": "m071",
+   "stratum": "conc",
+   "pid": "v5:bar-extremum-89e88fa996c662c1",
+   "rendering": 1,
+   "fam": "bar",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [
+    "tie"
+   ],
+   "shared": true,
+   "truth": "Q1",
+   "ans": "",
+   "cant": true,
+   "reason": "tie",
+   "cls": "cant:tie",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "west",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "west",
+     "tie": false
+    },
+    "internvl": {
+     "s": "diffuse",
+     "wrong": "west"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "west",
+     "tie": false
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "west",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m072",
+   "stratum": "conc",
+   "pid": "v6:scatter-comparison-f073c1d1281919be",
+   "rendering": 7,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P3",
+   "ans": "P3",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p1",
+     "tie": false
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "diffuse",
+     "wrong": "p0"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m073",
+   "stratum": "conc",
+   "pid": "v5:scatter-extremum-de692b85e5353f5b",
+   "rendering": 1,
+   "fam": "scatter",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "P1",
+   "ans": "P1",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "p6",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p6",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p6",
+     "tie": true
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "p6",
+     "tie": false
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "p6",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m074",
+   "stratum": "control",
+   "pid": "v5:grouped_bar-comparison-64410d5879dd7326",
+   "rendering": 0,
+   "fam": "grouped_bar",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Site D",
+   "ans": "Site D",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q170",
+   "a1_answer": "Site D",
+   "a1_cant": false
+  },
+  {
+   "i": "m075",
+   "stratum": "conc",
+   "pid": "v4:scatter-extremum-dff96c085180ba27",
+   "rendering": 4,
+   "fam": "scatter",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "P7",
+   "ans": "P7",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p1",
+     "tie": true
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p1",
+     "tie": false
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "p1",
+     "tie": true
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m076",
+   "stratum": "conc",
+   "pid": "v4:grouped_bar-extremum-b33607e8fc708937",
+   "rendering": 4,
+   "fam": "grouped_bar",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Q1",
+   "ans": "Q1",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "south",
+     "tie": true
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "south",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "diffuse",
+     "wrong": "south"
+    }
+   }
+  },
+  {
+   "i": "m077",
+   "stratum": "control",
+   "pid": "v5:bar-comparison-1e1943425a5a22fd",
+   "rendering": 0,
+   "fam": "bar",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Site D",
+   "ans": "Site D",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q121",
+   "a1_answer": "Site D",
+   "a1_cant": false
+  },
+  {
+   "i": "m078",
+   "stratum": "conc",
+   "pid": "v5:line-extremum-c1de7077efd4fe73",
+   "rendering": 4,
+   "fam": "line",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Eta",
+   "ans": "Eta",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "delta",
+     "tie": true
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m079",
+   "stratum": "conc",
+   "pid": "v5:scatter-comparison-fb038188a50e7ae4",
+   "rendering": 3,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P0",
+   "ans": "P0",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "p4",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m080",
+   "stratum": "conc2",
+   "pid": "v5:grouped_bar-comparison-3dce360630a54ee5",
+   "rendering": 6,
+   "fam": "grouped_bar",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [
+    "near"
+   ],
+   "shared": true,
+   "truth": "Q4",
+   "ans": "Q4",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "site d",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "site d",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "site d",
+     "tie": false
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "site d",
+     "tie": false
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "site d",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m081",
+   "stratum": "conc",
+   "pid": "v4:scatter-comparison-02662fdd2ba26e32",
+   "rendering": 1,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P5",
+   "ans": "P5",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p4",
+     "tie": false
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "p4",
+     "tie": false
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m082",
+   "stratum": "control",
+   "pid": "v5:scatter-extremum-8ded1c048b10f369",
+   "rendering": 4,
+   "fam": "scatter",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P6",
+   "ans": "P6",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q092",
+   "a1_answer": "P6",
+   "a1_cant": false
+  },
+  {
+   "i": "m083",
+   "stratum": "conc",
+   "pid": "v5:line-trend_sign-64f263a45e5a32de",
+   "rendering": 0,
+   "fam": "line",
+   "qt": "trend_sign",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "increasing",
+   "ans": "increasing",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m084",
+   "stratum": "control",
+   "pid": "v4:stacked_bar-comparison-5e88049313c447eb",
+   "rendering": 2,
+   "fam": "stacked_bar",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Q3",
+   "ans": "Q3",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q156",
+   "a1_answer": "Q3",
+   "a1_cant": false
+  },
+  {
+   "i": "m085",
+   "stratum": "conc",
+   "pid": "v6:scatter-comparison-e3b2c305fab4eb71",
+   "rendering": 2,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P2",
+   "ans": "P2",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p1",
+     "tie": false
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "p1",
+     "tie": false
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m086",
+   "stratum": "conc",
+   "pid": "v5:scatter-comparison-9ff554d9cffa7ca9",
+   "rendering": 3,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P4",
+   "ans": "P4",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p6",
+     "tie": false
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m087",
+   "stratum": "conc",
+   "pid": "v5:line-trend_sign-1a43dfb3d7d7c306",
+   "rendering": 0,
+   "fam": "line",
+   "qt": "trend_sign",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "decreasing",
+   "ans": "decreasing",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "increasing",
+     "tie": false
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m088",
+   "stratum": "conc",
+   "pid": "v4:scatter-comparison-141ca1a7e44bcc01",
+   "rendering": 1,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P2",
+   "ans": "P2",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p5",
+     "tie": false
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m089",
+   "stratum": "conc2",
+   "pid": "v5:grouped_bar-comparison-c4566a4e6ba12a5f",
+   "rendering": 6,
+   "fam": "grouped_bar",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "Site C",
+   "ans": "Site C",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "west",
+     "tie": false
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "west",
+     "tie": false
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "west",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m090",
+   "stratum": "control",
+   "pid": "v6:scatter-extremum-2738b2f4816e00a1",
+   "rendering": 3,
+   "fam": "scatter",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P3",
+   "ans": "P3",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q160",
+   "a1_answer": "P3",
+   "a1_cant": false
+  },
+  {
+   "i": "m091",
+   "stratum": "conc",
+   "pid": "v6:grouped_bar-comparison-6a364e0bdfd12e1c",
+   "rendering": 1,
+   "fam": "grouped_bar",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Site A",
+   "ans": "Site A",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "site b",
+     "tie": false
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "site b",
+     "tie": true
+    }
+   }
+  },
+  {
+   "i": "m092",
+   "stratum": "conc",
+   "pid": "v4:scatter-comparison-902ffb0dfe4e65ae",
+   "rendering": 2,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P3",
+   "ans": "P3",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p7",
+     "tie": false
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "p7",
+     "tie": false
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m093",
+   "stratum": "control",
+   "pid": "v6:stacked_bar-extremum-3d7fb631a2c1a0b0",
+   "rendering": 0,
+   "fam": "stacked_bar",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "North",
+   "ans": "North",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "diffuse",
+     "wrong": "delta"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q108",
+   "a1_answer": "North",
+   "a1_cant": false
+  },
+  {
+   "i": "m094",
+   "stratum": "conc2",
+   "pid": "v6:line-trend_sign-e60ff0bacd99a300",
+   "rendering": 3,
+   "fam": "line",
+   "qt": "trend_sign",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "increasing",
+   "ans": "increasing",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": true
+    }
+   }
+  },
+  {
+   "i": "m095",
+   "stratum": "conc",
+   "pid": "v6:grouped_bar-comparison-ceadcafc4319493c",
+   "rendering": 5,
+   "fam": "grouped_bar",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Site B",
+   "ans": "Site B",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "site c",
+     "tie": false
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m096",
+   "stratum": "conc",
+   "pid": "v5:grouped_bar-extremum-05dd6c8121cfc855",
+   "rendering": 6,
+   "fam": "grouped_bar",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Q2",
+   "ans": "Q2",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "eta",
+     "tie": false
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m097",
+   "stratum": "conc",
+   "pid": "v6:stacked_bar-comparison-90c0eb6e291e2475",
+   "rendering": 7,
+   "fam": "stacked_bar",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": true,
+   "key_flags": [],
+   "shared": false,
+   "truth": "East",
+   "ans": "East",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "south",
+     "tie": true
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m098",
+   "stratum": "conc",
+   "pid": "v4:pie-comparison-c3a806a87074160f",
+   "rendering": 6,
+   "fam": "pie",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Q4",
+   "ans": "Q4",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "q2",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m099",
+   "stratum": "conc",
+   "pid": "v6:line-comparison-e26d9d2f4f42f1fa",
+   "rendering": 0,
+   "fam": "line",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Epsilon",
+   "ans": "Epsilon",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "iota",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m100",
+   "stratum": "conc",
+   "pid": "v4:scatter-comparison-281d7db351edc655",
+   "rendering": 0,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "P4",
+   "ans": "P4",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "p6",
+     "tie": true
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p6",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p6",
+     "tie": true
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "p6",
+     "tie": true
+    }
+   }
+  },
+  {
+   "i": "m101",
+   "stratum": "conc",
+   "pid": "v4:pie-comparison-fc8f8b2bd117ac92",
+   "rendering": 3,
+   "fam": "pie",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Q3",
+   "ans": "Q3",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "site b",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m102",
+   "stratum": "control",
+   "pid": "v4:line-extremum-a12a7ca9d2bd3f1e",
+   "rendering": 2,
+   "fam": "line",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Zeta",
+   "ans": "Zeta",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q157",
+   "a1_answer": "Zeta",
+   "a1_cant": false
+  },
+  {
+   "i": "m103",
+   "stratum": "conc",
+   "pid": "v5:scatter-comparison-8434dbda3612c41c",
+   "rendering": 1,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P1",
+   "ans": "P1",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p5",
+     "tie": true
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m104",
+   "stratum": "conc",
+   "pid": "v6:scatter-comparison-1810fbf961d63247",
+   "rendering": 4,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P1",
+   "ans": "P1",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "p5",
+     "tie": false
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m105",
+   "stratum": "control",
+   "pid": "v4:log_axis-extremum-b03914c592c9e6b8",
+   "rendering": 1,
+   "fam": "log_axis",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "East",
+   "ans": "East",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q122",
+   "a1_answer": "East",
+   "a1_cant": false
+  },
+  {
+   "i": "m106",
+   "stratum": "control",
+   "pid": "v4:stacked_bar-extremum-6a375746ad7dbba9",
+   "rendering": 6,
+   "fam": "stacked_bar",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "North",
+   "ans": "North",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q001",
+   "a1_answer": "North",
+   "a1_cant": false
+  },
+  {
+   "i": "m107",
+   "stratum": "conc",
+   "pid": "v6:log_axis-comparison-8f35c18a617a71a5",
+   "rendering": 7,
+   "fam": "log_axis",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [
+    "near"
+   ],
+   "shared": false,
+   "truth": "Site B",
+   "ans": "",
+   "cant": true,
+   "reason": "tie",
+   "cls": "cant:tie",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "north",
+     "tie": true
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m108",
+   "stratum": "control",
+   "pid": "v6:line-trend_sign-80e6f53bbeb957b3",
+   "rendering": 3,
+   "fam": "line",
+   "qt": "trend_sign",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [
+    "trend"
+   ],
+   "shared": false,
+   "truth": "decreasing",
+   "ans": "increasing",
+   "cant": false,
+   "reason": "",
+   "cls": "other",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q077",
+   "a1_answer": "increasing",
+   "a1_cant": false
+  },
+  {
+   "i": "m109",
+   "stratum": "conc",
+   "pid": "v4:grouped_bar-extremum-547c59277c485974",
+   "rendering": 6,
+   "fam": "grouped_bar",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Q4",
+   "ans": "Q4",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "diffuse",
+     "wrong": "kappa"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "q2",
+     "tie": true
+    },
+    "m4": {
+     "s": "diffuse",
+     "wrong": "kappa"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m110",
+   "stratum": "control",
+   "pid": "v6:log_axis-extremum-b65022e48ada9010",
+   "rendering": 2,
+   "fam": "log_axis",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Site B",
+   "ans": "Site B",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q167",
+   "a1_answer": "Site B",
+   "a1_cant": false
+  },
+  {
+   "i": "m111",
+   "stratum": "control",
+   "pid": "v6:line-trend_sign-71d2a771098db2e6",
+   "rendering": 6,
+   "fam": "line",
+   "qt": "trend_sign",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "increasing",
+   "ans": "increasing",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q131",
+   "a1_answer": "increasing",
+   "a1_cant": false
+  },
+  {
+   "i": "m112",
+   "stratum": "conc2",
+   "pid": "v5:line-extremum-670f3ac847c39818",
+   "rendering": 0,
+   "fam": "line",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "Iota",
+   "ans": "Iota",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "alpha",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "alpha",
+     "tie": false
+    },
+    "internvl": {
+     "s": "diffuse",
+     "wrong": "alpha"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "alpha",
+     "tie": false
+    },
+    "q32": {
+     "s": "diffuse",
+     "wrong": "alpha"
+    }
+   }
+  },
+  {
+   "i": "m113",
+   "stratum": "conc",
+   "pid": "v5:line-comparison-1cdac327d56ea566",
+   "rendering": 2,
+   "fam": "line",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Epsilon",
+   "ans": "Epsilon",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "iota",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m114",
+   "stratum": "conc",
+   "pid": "v6:grouped_bar-extremum-fd57afe6bd6a0016",
+   "rendering": 4,
+   "fam": "grouped_bar",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Q4",
+   "ans": "Q4",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "zeta",
+     "tie": true
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m115",
+   "stratum": "control",
+   "pid": "v6:log_axis-extremum-977761bf53a4d516",
+   "rendering": 3,
+   "fam": "log_axis",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Q3",
+   "ans": "Q3",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q144",
+   "a1_answer": "Q3",
+   "a1_cant": false
+  },
+  {
+   "i": "m116",
+   "stratum": "conc",
+   "pid": "v5:scatter-extremum-ccb6072da2d3cf93",
+   "rendering": 2,
+   "fam": "scatter",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P7",
+   "ans": "P7",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "p3",
+     "tie": false
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m117",
+   "stratum": "conc",
+   "pid": "v5:grouped_bar-extremum-adba46b44a07d3ab",
+   "rendering": 0,
+   "fam": "grouped_bar",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Q3",
+   "ans": "Q3",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "diffuse",
+     "wrong": "kappa"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "q4",
+     "tie": false
+    },
+    "m4": {
+     "s": "diffuse",
+     "wrong": "q4"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m118",
+   "stratum": "control",
+   "pid": "v4:line-extremum-77547a842bfeba12",
+   "rendering": 4,
+   "fam": "line",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Lambda",
+   "ans": "Lambda",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q159",
+   "a1_answer": "Lambda",
+   "a1_cant": false
+  },
+  {
+   "i": "m119",
+   "stratum": "control",
+   "pid": "v4:bar-extremum-eb53e2cfedd74ac5",
+   "rendering": 6,
+   "fam": "bar",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "North",
+   "ans": "North",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q100",
+   "a1_answer": "North",
+   "a1_cant": false
+  },
+  {
+   "i": "m120",
+   "stratum": "conc",
+   "pid": "v6:grouped_bar-extremum-6116a0e59a57fac2",
+   "rendering": 4,
+   "fam": "grouped_bar",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [
+    "near"
+   ],
+   "shared": false,
+   "truth": "Q2",
+   "ans": "Q2",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "diffuse",
+     "wrong": "south"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "south",
+     "tie": false
+    },
+    "m4": {
+     "s": "diffuse",
+     "wrong": "south"
+    },
+    "q32": {
+     "s": "diffuse",
+     "wrong": "south"
+    }
+   }
+  },
+  {
+   "i": "m121",
+   "stratum": "conc",
+   "pid": "v6:line-trend_sign-38a0cbba46e61f2f",
+   "rendering": 4,
+   "fam": "line",
+   "qt": "trend_sign",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "increasing",
+   "ans": "increasing",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m122",
+   "stratum": "conc",
+   "pid": "v4:scatter-comparison-a9083174a024a1c5",
+   "rendering": 0,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P3",
+   "ans": "P3",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p6",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p6",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m123",
+   "stratum": "conc",
+   "pid": "v6:line-trend_sign-8401bbf697a60d36",
+   "rendering": 7,
+   "fam": "line",
+   "qt": "trend_sign",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [
+    "trend"
+   ],
+   "shared": true,
+   "truth": "increasing",
+   "ans": "decreasing",
+   "cant": false,
+   "reason": "",
+   "cls": "models",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m124",
+   "stratum": "conc",
+   "pid": "v5:log_axis-comparison-4814da4097deff91",
+   "rendering": 3,
+   "fam": "log_axis",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Q2",
+   "ans": "Q2",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "south",
+     "tie": false
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m125",
+   "stratum": "conc",
+   "pid": "v5:grouped_bar-comparison-7b1ec41bc7a8f53f",
+   "rendering": 1,
+   "fam": "grouped_bar",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "Site B",
+   "ans": "Site B",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "east",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "east",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "east",
+     "tie": false
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "east",
+     "tie": false
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "east",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m126",
+   "stratum": "conc2",
+   "pid": "v6:scatter-extremum-88bf0629239ec7e3",
+   "rendering": 4,
+   "fam": "scatter",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [
+    "near"
+   ],
+   "shared": true,
+   "truth": "P6",
+   "ans": "P6",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "p3",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p3",
+     "tie": false
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "p3",
+     "tie": false
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "p3",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m127",
+   "stratum": "conc",
+   "pid": "v6:scatter-comparison-7d736b130ef2a026",
+   "rendering": 7,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P3",
+   "ans": "P3",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p7",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p7",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m128",
+   "stratum": "conc",
+   "pid": "v5:scatter-comparison-2fada76eef823944",
+   "rendering": 6,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P7",
+   "ans": "P7",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p6",
+     "tie": true
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p6",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m129",
+   "stratum": "conc",
+   "pid": "v5:bar-extremum-4e9076d0c62de087",
+   "rendering": 3,
+   "fam": "bar",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [
+    "tie"
+   ],
+   "shared": false,
+   "truth": "East",
+   "ans": "",
+   "cant": true,
+   "reason": "tie",
+   "cls": "cant:tie",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "diffuse",
+     "wrong": "site a"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "site a",
+     "tie": true
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m130",
+   "stratum": "conc",
+   "pid": "v5:pie-comparison-88c1183bcf2f6b89",
+   "rendering": 5,
+   "fam": "pie",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [
+    "near"
+   ],
+   "shared": false,
+   "truth": "Site B",
+   "ans": "Site B",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "q1",
+     "tie": true
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m131",
+   "stratum": "conc2",
+   "pid": "v5:line-comparison-93dfc42783335fa5",
+   "rendering": 6,
+   "fam": "line",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "Gamma",
+   "ans": "Gamma",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "kappa",
+     "tie": true
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "kappa",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "kappa",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m132",
+   "stratum": "control",
+   "pid": "v4:scatter-extremum-de4a628b564a591f",
+   "rendering": 1,
+   "fam": "scatter",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P6",
+   "ans": "",
+   "cant": true,
+   "reason": "mismatch",
+   "cls": "cant:mismatch",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "diffuse",
+     "wrong": "p1"
+    },
+    "internvl": {
+     "s": "diffuse",
+     "wrong": "p1"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q010",
+   "a1_answer": "",
+   "a1_cant": true
+  },
+  {
+   "i": "m133",
+   "stratum": "control",
+   "pid": "v5:line-trend_sign-fd10a2da5224711d",
+   "rendering": 4,
+   "fam": "line",
+   "qt": "trend_sign",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "decreasing",
+   "ans": "decreasing",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q020",
+   "a1_answer": "decreasing",
+   "a1_cant": false
+  },
+  {
+   "i": "m134",
+   "stratum": "control",
+   "pid": "v6:stacked_bar-extremum-44f94f2289860418",
+   "rendering": 1,
+   "fam": "stacked_bar",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Site A",
+   "ans": "Site A",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "diffuse",
+     "wrong": "iota"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q081",
+   "a1_answer": "Site A",
+   "a1_cant": false
+  },
+  {
+   "i": "m135",
+   "stratum": "control",
+   "pid": "v5:pie-comparison-48e405f2580dbdfe",
+   "rendering": 2,
+   "fam": "pie",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Site C",
+   "ans": "Site C",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q119",
+   "a1_answer": "Site C",
+   "a1_cant": false
+  },
+  {
+   "i": "m136",
+   "stratum": "conc",
+   "pid": "v6:scatter-comparison-b12b87249a164b62",
+   "rendering": 5,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P0",
+   "ans": "",
+   "cant": true,
+   "reason": "mismatch",
+   "cls": "cant:mismatch",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p7",
+     "tie": false
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m137",
+   "stratum": "conc",
+   "pid": "v6:scatter-extremum-5c649eed7cbee26f",
+   "rendering": 3,
+   "fam": "scatter",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P2",
+   "ans": "P2",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "p3",
+     "tie": false
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m138",
+   "stratum": "control",
+   "pid": "v4:scatter-extremum-ac7604b1a64901eb",
+   "rendering": 2,
+   "fam": "scatter",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P4",
+   "ans": "P4",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q165",
+   "a1_answer": "P4",
+   "a1_cant": false
+  },
+  {
+   "i": "m139",
+   "stratum": "conc",
+   "pid": "v6:line-trend_sign-e60ff0bacd99a300",
+   "rendering": 7,
+   "fam": "line",
+   "qt": "trend_sign",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "increasing",
+   "ans": "increasing",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": true
+    }
+   }
+  },
+  {
+   "i": "m140",
+   "stratum": "conc",
+   "pid": "v5:scatter-comparison-48be4c91f6e2a9a6",
+   "rendering": 6,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P4",
+   "ans": "P4",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "p1",
+     "tie": false
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "p1",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m141",
+   "stratum": "control",
+   "pid": "v5:pie-extremum-2923585b608d6320",
+   "rendering": 4,
+   "fam": "pie",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "East",
+   "ans": "West",
+   "cant": false,
+   "reason": "",
+   "cls": "other",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q117",
+   "a1_answer": "East",
+   "a1_cant": false
+  },
+  {
+   "i": "m142",
+   "stratum": "conc",
+   "pid": "v6:pie-comparison-2cd81132fb9e0e5d",
+   "rendering": 2,
+   "fam": "pie",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Q3",
+   "ans": "Q3",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "diffuse",
+     "wrong": "east"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "site a",
+     "tie": false
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m143",
+   "stratum": "conc",
+   "pid": "v6:grouped_bar-extremum-678cbb8ca4b5e5b5",
+   "rendering": 5,
+   "fam": "grouped_bar",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "South",
+   "ans": "South",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "theta",
+     "tie": false
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m144",
+   "stratum": "conc",
+   "pid": "v4:line-comparison-2456ba0b6d0ff72f",
+   "rendering": 2,
+   "fam": "line",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Eta",
+   "ans": "Gamma",
+   "cant": false,
+   "reason": "",
+   "cls": "models",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "gamma",
+     "tie": false
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "gamma",
+     "tie": true
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m145",
+   "stratum": "conc",
+   "pid": "v4:line-comparison-3e6ec9255b9daadf",
+   "rendering": 3,
+   "fam": "line",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Mu",
+   "ans": "Theta",
+   "cant": false,
+   "reason": "",
+   "cls": "models",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "theta",
+     "tie": false
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "theta",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m146",
+   "stratum": "control",
+   "pid": "v5:bar-extremum-9cbd9f7a14e395c2",
+   "rendering": 2,
+   "fam": "bar",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": true,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Site C",
+   "ans": "Site C",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q062",
+   "a1_answer": "Site C",
+   "a1_cant": false
+  },
+  {
+   "i": "m147",
+   "stratum": "conc2",
+   "pid": "v4:scatter-extremum-dff96c085180ba27",
+   "rendering": 2,
+   "fam": "scatter",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "P7",
+   "ans": "P7",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p1",
+     "tie": true
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p1",
+     "tie": false
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "p1",
+     "tie": true
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m148",
+   "stratum": "conc",
+   "pid": "v4:line-trend_sign-b28e2effa66c7d45",
+   "rendering": 1,
+   "fam": "line",
+   "qt": "trend_sign",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "decreasing",
+   "ans": "decreasing",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "increasing",
+     "tie": true
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "increasing",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m149",
+   "stratum": "conc",
+   "pid": "v5:line-extremum-417560f6ee3e0908",
+   "rendering": 7,
+   "fam": "line",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Lambda",
+   "ans": "Lambda",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "mu",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m150",
+   "stratum": "conc",
+   "pid": "v5:scatter-comparison-37243745f9d3cd9e",
+   "rendering": 1,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P6",
+   "ans": "P6",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "p7",
+     "tie": false
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p7",
+     "tie": false
+    },
+    "m4": {
+     "s": "diffuse",
+     "wrong": "p1"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m151",
+   "stratum": "control",
+   "pid": "v4:scatter-extremum-88b5f8eb25cb8b08",
+   "rendering": 1,
+   "fam": "scatter",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P6",
+   "ans": "P6",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q005",
+   "a1_answer": "p6",
+   "a1_cant": false
+  },
+  {
+   "i": "m152",
+   "stratum": "conc",
+   "pid": "v4:grouped_bar-extremum-84e4e6d64a6d6675",
+   "rendering": 6,
+   "fam": "grouped_bar",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Site C",
+   "ans": "Site C",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "east",
+     "tie": false
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m153",
+   "stratum": "conc",
+   "pid": "v5:log_axis-extremum-a10f5537c609f0ce",
+   "rendering": 1,
+   "fam": "log_axis",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [
+    "near"
+   ],
+   "shared": false,
+   "truth": "East",
+   "ans": "",
+   "cant": true,
+   "reason": "tie",
+   "cls": "cant:tie",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "site d",
+     "tie": false
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "site d",
+     "tie": false
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m154",
+   "stratum": "conc",
+   "pid": "v6:scatter-extremum-88bf0629239ec7e3",
+   "rendering": 6,
+   "fam": "scatter",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [
+    "near"
+   ],
+   "shared": true,
+   "truth": "P6",
+   "ans": "P6",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "p3",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p3",
+     "tie": false
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "p3",
+     "tie": false
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "p3",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m155",
+   "stratum": "conc",
+   "pid": "v4:stacked_bar-comparison-572aee9d7ffd93fc",
+   "rendering": 6,
+   "fam": "stacked_bar",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Q2",
+   "ans": "Q2",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "q3",
+     "tie": false
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m156",
+   "stratum": "conc",
+   "pid": "v6:line-extremum-3ddc642e6942218e",
+   "rendering": 1,
+   "fam": "line",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Eta",
+   "ans": "Eta",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "diffuse",
+     "wrong": "beta"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "beta",
+     "tie": true
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m157",
+   "stratum": "conc",
+   "pid": "v6:grouped_bar-comparison-9e19e9cf265e3514",
+   "rendering": 2,
+   "fam": "grouped_bar",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "South",
+   "ans": "South",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "site c",
+     "tie": true
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m158",
+   "stratum": "control",
+   "pid": "v5:grouped_bar-comparison-7bfa5dfc3598e7a7",
+   "rendering": 3,
+   "fam": "grouped_bar",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "North",
+   "ans": "North",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q041",
+   "a1_answer": "North",
+   "a1_cant": false
+  },
+  {
+   "i": "m159",
+   "stratum": "conc2",
+   "pid": "v5:scatter-extremum-de692b85e5353f5b",
+   "rendering": 2,
+   "fam": "scatter",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "P1",
+   "ans": "P1",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "p6",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p6",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p6",
+     "tie": true
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "p6",
+     "tie": false
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "p6",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m160",
+   "stratum": "conc",
+   "pid": "v5:pie-comparison-4b101b2741ec0cb8",
+   "rendering": 3,
+   "fam": "pie",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "West",
+   "ans": "West",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "diffuse",
+     "wrong": "site c"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "site a",
+     "tie": false
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "site c",
+     "tie": true
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m161",
+   "stratum": "conc2",
+   "pid": "v4:scatter-comparison-3ff1275435c7504a",
+   "rendering": 3,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "P7",
+   "ans": "P7",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p3",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p3",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "p3",
+     "tie": true
+    }
+   }
+  },
+  {
+   "i": "m162",
+   "stratum": "conc",
+   "pid": "v6:scatter-comparison-ef3a5c300eae6502",
+   "rendering": 2,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [
+    "near"
+   ],
+   "shared": false,
+   "truth": "P1",
+   "ans": "P1",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p3",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m163",
+   "stratum": "conc",
+   "pid": "v4:grouped_bar-extremum-442f8b537bb7f096",
+   "rendering": 0,
+   "fam": "grouped_bar",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [
+    "near"
+   ],
+   "shared": false,
+   "truth": "East",
+   "ans": "East",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "delta",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "delta",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "north",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m164",
+   "stratum": "conc2",
+   "pid": "v5:line-trend_sign-fa4afa7a60307920",
+   "rendering": 2,
+   "fam": "line",
+   "qt": "trend_sign",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "increasing",
+   "ans": "increasing",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m165",
+   "stratum": "conc",
+   "pid": "v6:grouped_bar-extremum-4fb9bf631a7c6f8f",
+   "rendering": 3,
+   "fam": "grouped_bar",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Q1",
+   "ans": "Q1",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "diffuse",
+     "wrong": "site c"
+    },
+    "m4": {
+     "s": "diffuse",
+     "wrong": "delta"
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "site c",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m166",
+   "stratum": "control",
+   "pid": "v4:stacked_bar-extremum-888a34ad5ae3b635",
+   "rendering": 4,
+   "fam": "stacked_bar",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "North",
+   "ans": "North",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "diffuse",
+     "wrong": "zeta"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q009",
+   "a1_answer": "North",
+   "a1_cant": false
+  },
+  {
+   "i": "m167",
+   "stratum": "conc",
+   "pid": "v6:scatter-extremum-f1ecf47715426ace",
+   "rendering": 6,
+   "fam": "scatter",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P2",
+   "ans": "P2",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p1",
+     "tie": true
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p3",
+     "tie": true
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m168",
+   "stratum": "control",
+   "pid": "v5:pie-comparison-1dcfcbaa2991cba0",
+   "rendering": 6,
+   "fam": "pie",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Site B",
+   "ans": "Site B",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q098",
+   "a1_answer": "Site B",
+   "a1_cant": false
+  },
+  {
+   "i": "m169",
+   "stratum": "control",
+   "pid": "v5:line-trend_sign-0850f3df0def27f9",
+   "rendering": 4,
+   "fam": "line",
+   "qt": "trend_sign",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "decreasing",
+   "ans": "decreasing",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q066",
+   "a1_answer": "decreasing",
+   "a1_cant": false
+  },
+  {
+   "i": "m170",
+   "stratum": "conc",
+   "pid": "v4:grouped_bar-extremum-5bc4b03d4585251b",
+   "rendering": 0,
+   "fam": "grouped_bar",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Site C",
+   "ans": "Site C",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "diffuse",
+     "wrong": "lambda"
+    },
+    "internvl": {
+     "s": "diffuse",
+     "wrong": "q1"
+    },
+    "m4": {
+     "s": "diffuse",
+     "wrong": "north"
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "q1",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m171",
+   "stratum": "conc",
+   "pid": "v4:scatter-comparison-abfa8be7b83ff3b1",
+   "rendering": 5,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P1",
+   "ans": "P1",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p2",
+     "tie": true
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m172",
+   "stratum": "conc2",
+   "pid": "v6:line-trend_sign-4a3453b270b928ed",
+   "rendering": 0,
+   "fam": "line",
+   "qt": "trend_sign",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "increasing",
+   "ans": "increasing",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m173",
+   "stratum": "control",
+   "pid": "v6:grouped_bar-comparison-84526f8e4b5a1cc9",
+   "rendering": 6,
+   "fam": "grouped_bar",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Site B",
+   "ans": "Site B",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q024",
+   "a1_answer": "Site B",
+   "a1_cant": false
+  },
+  {
+   "i": "m174",
+   "stratum": "conc",
+   "pid": "v4:scatter-comparison-2487a548cbdae4ba",
+   "rendering": 0,
+   "fam": "scatter",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P2",
+   "ans": "P2",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p4",
+     "tie": false
+    },
+    "m4": {
+     "s": "diffuse",
+     "wrong": "p4"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m175",
+   "stratum": "conc2",
+   "pid": "v5:scatter-extremum-a27f5608515e43ee",
+   "rendering": 7,
+   "fam": "scatter",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": true,
+   "truth": "P3",
+   "ans": "P3",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "p5",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p5",
+     "tie": false
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "p5",
+     "tie": false
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "p5",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m176",
+   "stratum": "conc",
+   "pid": "v6:stacked_bar-extremum-f1244d241d26b5b6",
+   "rendering": 4,
+   "fam": "stacked_bar",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": true,
+   "key_flags": [
+    "near"
+   ],
+   "shared": false,
+   "truth": "West",
+   "ans": "West",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "site d",
+     "tie": false
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "diffuse",
+     "wrong": "theta"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m177",
+   "stratum": "conc",
+   "pid": "v4:stacked_bar-extremum-35371cdf5194ddb9",
+   "rendering": 3,
+   "fam": "stacked_bar",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": true,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Q3",
+   "ans": "Q3",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "site a",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m178",
+   "stratum": "control",
+   "pid": "v4:grouped_bar-comparison-e09ecdd0cb9e6af3",
+   "rendering": 1,
+   "fam": "grouped_bar",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "West",
+   "ans": "West",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "diffuse",
+     "wrong": "south"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q065",
+   "a1_answer": "West",
+   "a1_cant": false
+  },
+  {
+   "i": "m179",
+   "stratum": "conc",
+   "pid": "v5:line-trend_sign-e59eab9c61c86288",
+   "rendering": 0,
+   "fam": "line",
+   "qt": "trend_sign",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [
+    "trend"
+   ],
+   "shared": false,
+   "truth": "increasing",
+   "ans": "decreasing",
+   "cant": false,
+   "reason": "",
+   "cls": "models",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": true
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m180",
+   "stratum": "conc",
+   "pid": "v4:grouped_bar-extremum-18a3410152e16b0e",
+   "rendering": 3,
+   "fam": "grouped_bar",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Q3",
+   "ans": "Q3",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "diffuse",
+     "wrong": "site c"
+    },
+    "m4": {
+     "s": "diffuse",
+     "wrong": "site c"
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "site c",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m181",
+   "stratum": "conc",
+   "pid": "v4:scatter-extremum-0db12c5900435202",
+   "rendering": 6,
+   "fam": "scatter",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P6",
+   "ans": "P6",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "diffuse",
+     "wrong": "p5"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "p5",
+     "tie": true
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m182",
+   "stratum": "conc2",
+   "pid": "v6:line-trend_sign-8401bbf697a60d36",
+   "rendering": 4,
+   "fam": "line",
+   "qt": "trend_sign",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [
+    "trend"
+   ],
+   "shared": true,
+   "truth": "increasing",
+   "ans": "decreasing",
+   "cant": false,
+   "reason": "",
+   "cls": "models",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "decreasing",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m183",
+   "stratum": "conc",
+   "pid": "v5:line-trend_sign-296166abb29fbf6c",
+   "rendering": 3,
+   "fam": "line",
+   "qt": "trend_sign",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "decreasing",
+   "ans": "decreasing",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "increasing",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m184",
+   "stratum": "conc",
+   "pid": "v4:scatter-extremum-176607045cc5fef7",
+   "rendering": 2,
+   "fam": "scatter",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "P3",
+   "ans": "P3",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "p0",
+     "tie": false
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m185",
+   "stratum": "control",
+   "pid": "v6:stacked_bar-extremum-036074edb3ad5b6a",
+   "rendering": 4,
+   "fam": "stacked_bar",
+   "qt": "extremum",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Q1",
+   "ans": "Q1",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "diffuse",
+     "wrong": "kappa"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q064",
+   "a1_answer": "Q1",
+   "a1_cant": false
+  },
+  {
+   "i": "m186",
+   "stratum": "control",
+   "pid": "v4:line-trend_sign-d295c14e186269dd",
+   "rendering": 2,
+   "fam": "line",
+   "qt": "trend_sign",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "decreasing",
+   "ans": "decreasing",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "right"
+    },
+    "q32": {
+     "s": "right"
+    }
+   },
+   "a1_item": "q004",
+   "a1_answer": "decreasing",
+   "a1_cant": false
+  },
+  {
+   "i": "m187",
+   "stratum": "conc",
+   "pid": "v6:stacked_bar-extremum-2ddc772234c3a33a",
+   "rendering": 5,
+   "fam": "stacked_bar",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "South",
+   "ans": "South",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "mu",
+     "tie": false
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  },
+  {
+   "i": "m188",
+   "stratum": "conc2",
+   "pid": "v5:bar-extremum-89e88fa996c662c1",
+   "rendering": 5,
+   "fam": "bar",
+   "qt": "extremum",
+   "lib": "matplotlib",
+   "regenerated": false,
+   "key_flags": [
+    "tie"
+   ],
+   "shared": true,
+   "truth": "Q1",
+   "ans": "",
+   "cant": true,
+   "reason": "tie",
+   "cls": "cant:tie",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "west",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "west",
+     "tie": false
+    },
+    "internvl": {
+     "s": "diffuse",
+     "wrong": "west"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "west",
+     "tie": false
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "west",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m189",
+   "stratum": "conc",
+   "pid": "v6:grouped_bar-comparison-6ec90fdca6a7fcda",
+   "rendering": 7,
+   "fam": "grouped_bar",
+   "qt": "comparison",
+   "lib": "matplotlib",
+   "regenerated": true,
+   "key_flags": [],
+   "shared": true,
+   "truth": "Q1",
+   "ans": "Q1",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "conc",
+     "wrong": "q4",
+     "tie": false
+    },
+    "3b": {
+     "s": "conc",
+     "wrong": "q4",
+     "tie": false
+    },
+    "internvl": {
+     "s": "conc",
+     "wrong": "q4",
+     "tie": false
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "q4",
+     "tie": false
+    },
+    "q32": {
+     "s": "conc",
+     "wrong": "q4",
+     "tie": false
+    }
+   }
+  },
+  {
+   "i": "m190",
+   "stratum": "conc",
+   "pid": "v6:pie-comparison-65a6467fdfbf11f9",
+   "rendering": 0,
+   "fam": "pie",
+   "qt": "comparison",
+   "lib": "plotly",
+   "regenerated": false,
+   "key_flags": [],
+   "shared": false,
+   "truth": "Site A",
+   "ans": "Site A",
+   "cant": false,
+   "reason": "",
+   "cls": "key",
+   "models": {
+    "7b": {
+     "s": "right"
+    },
+    "3b": {
+     "s": "right"
+    },
+    "internvl": {
+     "s": "right"
+    },
+    "m4": {
+     "s": "conc",
+     "wrong": "east",
+     "tie": true
+    },
+    "q32": {
+     "s": "right"
+    }
+   }
+  }
+ ]
+}
