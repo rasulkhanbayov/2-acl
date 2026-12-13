@@ -14,6 +14,9 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.environ.setdefault("NB", "2000")
 src = open(os.path.join(HERE, "recompute_merged.py")).read()
+# The bug's effect is measured on the pools from before the tick-locator fix, which splice_fixtick.py kept as *_pretick.
+for _f in ["seed0.jsonl", "baselines_seed0.jsonl", "seed0_scored_full.jsonl"]:
+    src = src.replace(f'/{_f}"', f'/{_f}_pretick"')
 exec(compile(src[:src.index("# ------------------------------------------------------------------------------ N. counts")], "head", "exec"))
 FAM = {"bar", "log_axis", "grouped_bar", "stacked_bar"}
 
