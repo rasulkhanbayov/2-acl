@@ -108,7 +108,7 @@ def rea_numeric(answers, tau: float = TAU, eps: float = EPS) -> float:
 def rea_pair_categorical(answers) -> float:
     """Pairwise agreement rate over all C(K,2) render pairs. Unbiased for the
     collision probability A = sum_a P(a)^2 at any K, unlike the modal rea_categorical,
-    which is upward-biased at finite K (Proposition 1(ii))."""
+    which is upward-biased at finite K (Lemma 3 in the paper's appendix)."""
     answers = [str(a) for a in answers]
     k = len(answers)
     if k < 2:
@@ -152,7 +152,7 @@ def rm_categorical(answers):
 
 
 def rm_numeric(answers) -> float:
-    """Median. NOTE: at K=2 this is the mean of two reads; see Remark 1."""
+    """Median; at even K the mean of the two middle reads (at K=2 the mean of both; see the paper's K-ablation appendix)."""
     return float(np.median(np.asarray(answers, dtype=float)))
 
 
@@ -543,8 +543,8 @@ def combine_rea_b1(records, n_folds: int = 5, seed: int = 42, verbose=True):
     Cross-validated AUROC of a rank-average of REA and B1, against each
     part alone. Folds are split over INSTANCES, not rows.
 
-    Corollary 1 says REA cannot carry bias information while a token
-    log-probability can, which predicts the two are complementary. This
+    REA converges to concentration, not correctness (Proposition 1), so it
+    may complement a token log-probability that carries evidence. This
     is the cheapest test of that prediction and needs no new inference.
     """
     if not records:
@@ -590,7 +590,7 @@ def _simulate(n_items=1500, K=8, n_classes=4, seed=1, bias_frac=0.0):
     """
     Draw per-instance answer distributions and sample K renderings i.i.d.
     A `bias_frac` fraction of instances are given a WRONG mode with high
-    concentration, which is the regime Corollary 1 describes.
+    concentration, the L=1 case of Proposition 2.
     """
     rng = np.random.default_rng(seed)
     truth = rng.integers(0, n_classes, n_items)
@@ -616,7 +616,7 @@ def _smoke_test():
     print("SMOKE TEST (synthetic; code sanity check, NOT a paper result)")
     print("=" * 68)
 
-    # -- Regime A: pure dispersion, no bias. P1 should hold. -------------
+    # -- Regime A: pure dispersion, no bias. RM should beat single. -----
     ans, truth, _ = _simulate(bias_frac=0.0)
     n = len(truth)
     single = (ans[:, 0] == truth).astype(int)
@@ -629,7 +629,7 @@ def _smoke_test():
     print(f"  RER (style-averaged) : {render_equivalence_robustness(sets, truth.tolist()):.3f}")
     print(f"  RFR (instability)    : {render_flip_rate(sets):.3f}")
     print(f"  RM accuracy          : {rm.mean():.3f}   "
-          f"P1 (RM >= single): {'OK' if rm.mean() >= single.mean() else 'CHECK'}")
+          f"RM >= single: {'OK' if rm.mean() >= single.mean() else 'CHECK'}")
     a = auroc(rea, rm)
     print(f"  AUROC(REA -> correct): {a:.3f}   expect > 0.5: {'OK' if a > 0.5 else 'CHECK'}")
     print(f"  risk-coverage AUC    : {risk_coverage(rea, rm)[2]:.3f} (lower better)")
@@ -639,22 +639,22 @@ def _smoke_test():
           f"({'sig@0.05' if chi2 > 3.84 else 'n.s.'})")
 
     # -- Regime B: concentration decoupled from correctness. ------------
-    # This is Corollary 1 made concrete: REA stays HIGH while RM is WRONG.
+    # Proposition 2 at L=1 made concrete: REA stays HIGH while RM is WRONG.
     ansB, truthB, biased = _simulate(n_items=800, bias_frac=1.0, seed=2)
     reaB = np.array([rea_categorical(ansB[i]) for i in range(len(truthB))])
     rmB = np.array([int(rm_categorical(ansB[i]) == str(truthB[i]))
                     for i in range(len(truthB))])
-    print("\n[Regime B: high concentration, wrong mode -- Corollary 1]")
+    print("\n[Regime B: high concentration, wrong mode -- Proposition 2, L=1]")
     print(f"  mean REA (agreement) : {reaB.mean():.3f}  (HIGH)")
     print(f"  RM accuracy          : {rmB.mean():.3f}  (LOW)")
-    print("  -> agreement is high and the answer is wrong; no K fixes this.")
+    print("  -> agreement is high and the answer is wrong; more renderings do not fix this.")
 
-    # -- Corollary 1 check: pi independent of Z gives AUROC ~ 0.5. ------
+    # -- Coupling check: pi independent of Z gives AUROC ~ 0.5. --------
     rng = np.random.default_rng(7)
     pi = rng.uniform(0.5, 1.0, 4000)
     z = rng.integers(0, 2, 4000)          # correctness independent of pi
     a_indep = auroc(pi, z)
-    print(f"\n[Corollary 1: concentration independent of correctness]")
+    print(f"\n[Coupling (Definition 2): concentration independent of correctness]")
     print(f"  AUROC = {a_indep:.3f}   expect ~0.50: "
           f"{'OK' if abs(a_indep - 0.5) < 0.05 else 'CHECK'}")
 
@@ -676,8 +676,8 @@ def _smoke_test():
     print("  -> this is why the pooled comparison must not resample rows.")
 
     print("\n" + "=" * 68)
-    print("Regime A checks P1. Regime B and the AUROC check demonstrate")
-    print("Corollary 1. The bootstrap check shows why pooling over")
+    print("Regime A checks RM >= single. Regime B and the AUROC check")
+    print("illustrate Proposition 2 and the coupling. The bootstrap check shows why pooling over")
     print("instance-model pairs understates uncertainty.")
     print("Real numbers come from reconcile() on your results CSV.")
     print("=" * 68)

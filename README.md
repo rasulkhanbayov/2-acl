@@ -21,6 +21,7 @@ Both are scored against the exact key. The repository contains:
 | `rendereq_infer.py`, `rendereq_baselines.py`, `score_predictions.py`, `rendereq_metrics.py` | Inference (greedy, at most 64 new tokens), baselines B1–B6, scoring, metrics |
 | `build_oos_paired.py`, `compute_token_agg.py` | Out-of-style split on the paper's own instances, and token-level aggregation over the eight views |
 | `retry_truncated.py` | Regenerates the answers that hit the 64-token cap with a larger cap (used for EXAONE-4.5-33B, 256 tokens) |
+| `ex_token_logprobs.py` | Re-runs EXAONE-4.5-33B's 256-token answers greedily with per-token log-probabilities, checking each against the stored output (job `slurm/run_e2_exaone_tokens.sh`) |
 | `compute_ptrue_all.py`, `compute_semantic_entropy.py`, `rea_b1_combined.py` | P(True) with the question shown, semantic entropy, the REA+B1 combination |
 | `build_real_data_anchor.py`, `prepare_plotqa_original.py` | Real-data check from PlotQA tables, and PlotQA's own images |
 | `build_augmentation_baseline.py`, `build_strong_augmentation.py` | Mild and strong pixel-augmentation arms |
@@ -105,19 +106,22 @@ python3 splice_fixtick.py 3b 7b internvl m4 q32
 
 | Paper content | Command |
 |---|---|
-| Tables 2–3, Fig. 2, per-model and per-family results, calibration, K and τ, pitfall, mild pixel arm, held-fixed ablation, lifts | `NB=5000 python3 analysis/recompute_merged.py` |
+| Tables 2–3, Fig. 2, per-model and per-family results, calibration, K and τ, pitfall, mild pixel arm, held-fixed ablation, lifts | `NB=5000 python3 analysis/recompute_merged.py` (its B6 column and Holm list use an earlier P(True) without the question; the paper's B6 row and Holm correction come from `b6q_tables.py` below) |
 | Diffuseness and render-flip rate by family | `python3 analysis/recompute_extras.py` |
 | Robustness checks | `NB=1000 python3 analysis/adversarial_audit.py`, `NB=1000 python3 analysis/audit_splithalf.py` |
 | Residual key problems, L̂ at K=4/6/8, effect of the tick-locator bug | `python3 analysis/audit_keys.py`, `python3 analysis/audit_lhat_k.py`, `python3 analysis/audit_mislabel.py` |
 | Token-log-probability and P(True) variants, strong pixel arm, real data, PlotQA images | `NB=2000 python3 analysis/analyze_audit_gpu.py` |
 | P(True) with the question (B6) and the Holm correction | `python3 analysis/b6q_tables.py` |
-| Families without value labels; ties and clustering of concentrated errors; the axis-from-zero quirk | `NB=2000 python3 analysis/review_nolabel.py`, `NB=10 python3 analysis/review_concentrated.py`, `NB=10 python3 analysis/audit_axiszero.py` |
+| Families without value labels; ties and clustering of concentrated errors; concentrated errors by question type; the axis-from-zero quirk | `NB=2000 python3 analysis/review_nolabel.py`, `NB=10 python3 analysis/review_concentrated.py`, `MODELS="7b 3b internvl m4 q32" NB=10 python3 analysis/audit_lhat_qtype.py`, `NB=10 python3 analysis/audit_axiszero.py` |
+| Concentrated versus diffuse errors within extremum questions, the REA+B1 combination on unseen renderings, RM without the value-label families; REA vs B1 within question type; the pixel arm without the value-label families; agreement with other models as a second signal | `MODELS="7b 3b internvl m4 q32" NB=10 python3 analysis/audit_second_pass.py`, the same for `analysis/audit_qtype_strata.py`, `analysis/audit_pixel_nolabel.py` and `analysis/audit_crossmodel.py` (each uses `NBOOT=2000` resamples by default) |
+| Pixel-arm mode versus self-consistency accuracy (App. H) | `NB=2000 python3 analysis/audit_pixel_vs_sc.py` |
+| Final internal review: B3 against a label neither signal shares (App. M), compute-matched leave-one-out comparators (App. K), the REA+B1 combination bootstrap with the 5-fold estimator (App. G), Holm over the held-fixed tests (App. M), accuracy by aspect ratio (App. D) | `NB=2000 PARTS="E1 E3 E5 X" python3 analysis/audit_open_items.py`, and the slow E4 part as one process per model, `PARTS=E4 MODELS=<m> NB=2000 OUT_JSON=analysis/audit_open_items_E4_<m>.json python3 analysis/audit_open_items.py`, merged into the `E4` key of `analysis/audit_open_items.json` |
 | Labels against library on their common instances (paired) | `NB=5000 python3 analysis/paired_factor_test.py` (`DRAWS=20 NB=2000` for the sensitivity check) |
 | B3 and semantic entropy scored against their own self-consistency answer | `NB=5000 python3 analysis/rescore_sc_target.py` |
 | B3 and semantic entropy at temperature 1.0, P(True) for the aggregated answer, standard verbalized confidence | `NB=5000 python3 analysis/analyze_review_gpu.py` |
 | Human answerability audit | `analysis/A1_detail.json`, `analysis/score_A1.json` (scored by `analysis/score_A1.py`) |
 | Out-of-style split and token-level aggregation (App. N) | `NB=5000 python3 analysis/analyze_m2_oos.py`, `NB=5000 python3 analysis/analyze_m3_tokagg.py` |
-| EXAONE-4.5-33B (App. O) | `MODELS="ex256 ex" NB=5000 python3 analysis/analyze_m4_exaone.py`, `MODELS="ex256" NB=5000 python3 analysis/analyze_m4_robust.py`, `MODELS="ex256" NB=5000 OUT_JSON=analysis/m4_splithalf.json python3 analysis/audit_splithalf.py`, and `MODELS="ex256" NB=5000 OUTNAME=recompute_merged_ex256.json python3 analysis/recompute_merged.py` for every other section |
+| EXAONE-4.5-33B (App. O) | `MODELS="ex256 ex" NB=5000 python3 analysis/analyze_m4_exaone.py`, `MODELS="ex256" NB=5000 python3 analysis/analyze_m4_robust.py`, `MODELS="ex256" NB=5000 OUT_JSON=analysis/m4_splithalf.json python3 analysis/audit_splithalf.py`, `MODELS="ex256" NB=5000 OUTNAME=recompute_merged_ex256.json python3 analysis/recompute_merged.py` for every other section, and `MODELS="ex256" NB=5000 python3 analysis/analyze_e2_exaone.py` for token log-probability over the answer tokens alone |
 | Second blind reading of every concentrated error (App. M) | `analysis/M4_detail.json` (items, answers, outcome per item), `analysis/score_M4.json` (scored by `analysis/score_M4.py`). The analysis plan and decision rule, fixed before any answer, are in `analysis/M4_PLAN.md`. The page was built by `analysis/build_M4_kit.py` from `analysis/M4_page_template.html` |
 
 **4. Figures.**

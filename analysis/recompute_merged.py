@@ -189,23 +189,27 @@ def AU(recs, k, yk="y"):
 def d_models(recs, a, b, yk="y", nb=NB, resample_models=False, seed=42):
     """Mean over models of each model's AUROC(a) - AUROC(b). Pooling instances across models
     would mix token log-probability scales, which differ by model, so cross-model summaries
-    average per-model differences instead. Bootstrap: resample instances (shared across models);
-    optionally also resample models (two-way)."""
+    average per-model differences instead. Bootstrap: resample instances (shared across models),
+    carrying every row of a resampled instance, since a model may give one instance several rows
+    (the split-half check has one per direction); optionally also resample models (two-way).
+    With one row per instance and model this selects the same rows, in the same order, as before."""
     ms = sorted({r["m"] for r in recs})
     rr = [r for r in recs if r.get(a) is not None and r.get(b) is not None and r.get(yk) is not None]
     cs = sorted({r["pid"] for r in rr}); ci_ = {c: i for i, c in enumerate(cs)}
     G = {}
     for m in ms:
         sub = [r for r in rr if r["m"] == m]
-        idx = -np.ones(len(cs), int)
-        for j, r in enumerate(sub):
-            idx[ci_[r["pid"]]] = j
-        G[m] = (idx, np.array([r[a] for r in sub], float), np.array([r[b] for r in sub], float),
+        cid = np.array([ci_[r["pid"]] for r in sub], int)
+        order = np.argsort(cid, kind="stable")           # row indices grouped by instance
+        cnt = np.bincount(cid, minlength=len(cs))
+        start = np.concatenate([[0], np.cumsum(cnt)[:-1]]).astype(int)
+        G[m] = (order, cnt, start, np.array([r[a] for r in sub], float), np.array([r[b] for r in sub], float),
                 np.array([r[yk] for r in sub], int))
 
     def delta(m, cl):
-        idx, x, z, y = G[m]
-        sel = idx[cl]; sel = sel[sel >= 0]
+        order, cnt, start, x, z, y = G[m]
+        lens = cnt[cl]
+        sel = order[np.repeat(start[cl] - np.cumsum(lens) + lens, lens) + np.arange(lens.sum())]
         if len(sel) < 2 or not 0 < y[sel].sum() < len(sel):
             return None
         return auroc(x[sel], y[sel]) - auroc(z[sel], y[sel])

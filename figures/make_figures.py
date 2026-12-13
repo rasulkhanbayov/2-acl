@@ -12,7 +12,8 @@ by fig_data.py with the same rules. Nothing is transcribed by hand. Model colour
 dataviz palette validator, and each model also has its own marker.
 The coupling figure for Definition 2 is made by make_fig_coupling.py.
 
-Usage:  ~/miniconda3/envs/rendequiv/bin/python make_figures.py 2>/dev/null
+Usage:  python make_figures.py 2>/dev/null
+With matplotlib 3.10.9 and the Nimbus Sans font this reproduces the paper's figure files pixel for pixel.
 """
 import json
 import os
@@ -148,16 +149,20 @@ def fig_pitfall():
 
     ax = axes[1]
     x = np.arange(len(MODELS)); w = 0.38
+    handles_b = []                          # legend swatches drawn at full opacity
     for j, (lab, col, hatch, get) in enumerate([
             ("majority-of-renderings target", RED2, "////", lambda m: R["K"][m]["d_single"]),
             ("RM correctness (ours)", BLUE, "", lambda m: R["A"][m]["B1"]["d"])]):
         vals = [get(m) for m in MODELS]
-        ax.bar(x + (j - 0.5) * w, [v[0] for v in vals], width=w, color=col, edgecolor="black", linewidth=0.5,
-               hatch=hatch, yerr=[[v[0] - v[1] for v in vals], [v[2] - v[0] for v in vals]], error_kw=EB, label=lab)
+        for xi, v in zip(x, vals):          # faded = interval includes zero, as in Figure 2
+            ax.bar(xi + (j - 0.5) * w, v[0], width=w, color=col, edgecolor="black", linewidth=0.5, hatch=hatch,
+                   alpha=1.0 if sig(v) else 0.4, yerr=[[v[0] - v[1]], [v[2] - v[0]]], error_kw=EB)
+        handles_b.append(plt.Rectangle((0, 0), 1, 1, facecolor=col, edgecolor="black", linewidth=0.5,
+                                       hatch=hatch, label=lab))
     ax.axhline(0, color=INK, linewidth=0.6)
     ax.set_xticks(x); ax.set_xticklabels([MSHORT[m] for m in MODELS])
     ax.set_ylabel("AUROC difference, REA $-$ B1")
-    ax.legend(loc="upper left", fontsize=6.5)
+    ax.legend(handles=handles_b, loc="upper left", fontsize=6.5)
     ax.set_ylim(-0.1, 0.13)
     ax.set_title("(b) the target changes the verdict", loc="left", fontweight="bold")
     fig.tight_layout(pad=0.3, w_pad=1.2)
