@@ -8,7 +8,9 @@ CPU only, no inference. Run from the repository root:
 Pools (built by merge_pools.py, 2026-11-28): results/{v}_{m}_merged/ for
 v in v4,v5,v6 and m in 7b,3b,internvl,m4 (m4 = google/gemma-3-12b-it), every model and baseline in
 bf16, the answerability-fixed instances included. Pixel arm: results/{v}_aug_{m}_merged/.
-Real-chart anchor: results/r2_real_{m}/ on data/rendeq_real_anchor_v2.
+Real-chart anchor: results/r2_real_{m}/ on data/rendeq_real_anchor_v2 (section Q). That anchor is
+superseded. The paper's real-data numbers come from analysis/analyze_audit_gpu.py and b6q_tables.py
+on the v3 anchor, so section Q is not used.
 
 Every per-instance statistic is rebuilt here from the raw per-rendering rows (seed0.jsonl),
 not read from score_predictions.py's output, so that one set of rules applies everywhere

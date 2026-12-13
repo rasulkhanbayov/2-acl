@@ -22,9 +22,12 @@ NLI/LLM-judge dependency whose own error rate could confound the result.
 
 Entropy is computed over the resulting semantic clusters' empirical
 frequencies (natural-log Shannon entropy, following Kuhn et al.), normalized
-by log(K) so the score is comparable across instances/models regardless of K.
-Sign is flipped so the reported signal (like REA/B1/B6) is HIGH = confident:
-semantic_entropy_signal = 1 - normalized_entropy.
+by log(number of clusters). Sign is flipped so the reported signal (like REA/B1/B6) is
+HIGH = confident: semantic_entropy_signal = 1 - normalized_entropy.
+
+NOTE (release): the paper uses cluster_answers() from this file but scores plain negative
+entropy (no normalization) against RM correctness, computed in analysis/recompute_merged.py.
+The normalized signal and the single_acc > 0.5 target in main() are from an earlier version.
 
 Usage:
     python3 compute_semantic_entropy.py --ds v4 --model 7b

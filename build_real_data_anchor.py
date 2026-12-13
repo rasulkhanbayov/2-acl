@@ -60,7 +60,7 @@ def load_plotqa_bar_candidates(annotations: List[dict]) -> List[dict]:
         m = d["models"][0]
         # PlotQA stores a vertical bar chart's categories in x and values in y, but a horizontal
         # bar chart's values in x and categories in y. Versions before 2026-11-29 read x as the
-        # labels for both, which turned 42 horizontal charts into bars whose heights were years.
+        # labels for both, which turned 59 of that version's 175 bar instances into bars whose heights were years.
         if d["type"] == "hbar_categorical":
             labels, values = m.get("y"), m.get("x")
         else:

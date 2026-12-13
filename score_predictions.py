@@ -4,6 +4,11 @@ score_predictions.py
 ====================
 Offline scorer for RENDEQ inference runs.
 
+NOTE (release): the summary AUROC table of this script scores against the earlier
+majority-of-renderings target (single_acc > 0.5) with rendereq_metrics' case-sensitive categorical
+matching. The paper scores against RM correctness with case folding. analysis/recompute_merged.py
+recomputes every number in the paper from the raw per-rendering rows under the paper's rules.
+
 THIS IS THE ONLY FILE THAT LOADS THE ANSWER KEY.
 The inference harness (rendereq_infer.py) never sees `answer`.
 

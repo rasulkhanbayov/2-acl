@@ -4,7 +4,13 @@ rendereq_baselines.py
 =====================
 Phase-3 label-free baseline confidence signals for the Render-Equivalence paper.
 
-Implements four baselines needed for E1 (REA vs baselines comparison):
+NOTE (release): this script produces the B2-B5 answers used in the paper. Two of its own outputs
+predate the paper's rules: its P(True) prompt omits the question (the paper's B6 is
+compute_ptrue_all.py), and agreement_signal uses exact string matching. The paper recomputes
+B3-B5 agreement with REA's rule (tau for numbers, case folding for labels) in
+analysis/recompute_merged.py.
+
+Implements the baselines needed for the REA vs baselines comparison:
 
   B1 — Token log-probability
        Already captured in rendereq_infer.py output (mean_token_logprob per rendering).
@@ -227,7 +233,7 @@ def compute_baselines(
     sc_temperature: float = 0.7,
     backend: str = "hf",
 ):
-    """Run all four baselines for every instance in the predictions file.
+    """Run the baselines for every instance in the predictions file.
 
     B1 (token logprob) is read directly from predictions_path — no new inference.
     B2–B5 require new forward passes through the model.

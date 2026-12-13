@@ -1,0 +1,1480 @@
+{
+ "instances": {
+  "v4:line-comparison-195dd6476458726b": {
+   "qt": "comparison",
+   "key": "Beta",
+   "alt": {
+    "most_points": "Beta",
+    "max_point": "Beta",
+    "last_point": "Beta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v4:line-comparison-81a0c0731f02e94d": {
+   "qt": "comparison",
+   "key": "Delta",
+   "alt": {
+    "most_points": "Delta",
+    "max_point": "Delta",
+    "last_point": "Delta"
+   },
+   "crossing": true,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v4:line-comparison-5b97d2ceb1364973": {
+   "qt": "comparison",
+   "key": "Theta",
+   "alt": {
+    "most_points": "Theta",
+    "max_point": "Theta",
+    "last_point": "Theta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v4:line-extremum-2b751a508afc15b2": {
+   "qt": "extremum",
+   "key": "Gamma",
+   "alt": {
+    "most_points": "Gamma",
+    "max_point": "Beta",
+    "last_point": "Beta"
+   },
+   "crossing": true,
+   "differs": {
+    "most_points": false,
+    "max_point": true,
+    "last_point": true
+   },
+   "any_differs": true
+  },
+  "v4:line-comparison-0ffa121854b3f1f1": {
+   "qt": "comparison",
+   "key": "Epsilon",
+   "alt": {
+    "most_points": "Epsilon",
+    "max_point": "Epsilon",
+    "last_point": "Epsilon"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v4:line-comparison-3e6ec9255b9daadf": {
+   "qt": "comparison",
+   "key": "Mu",
+   "alt": {
+    "most_points": null,
+    "max_point": "Theta",
+    "last_point": "Theta"
+   },
+   "crossing": true,
+   "differs": {
+    "most_points": false,
+    "max_point": true,
+    "last_point": true
+   },
+   "any_differs": true
+  },
+  "v4:line-extremum-9bdb837c8a93d7b7": {
+   "qt": "extremum",
+   "key": "Delta",
+   "alt": {
+    "most_points": "Delta",
+    "max_point": "Delta",
+    "last_point": "Delta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v4:line-comparison-ac32fca620dc00c1": {
+   "qt": "comparison",
+   "key": "Mu",
+   "alt": {
+    "most_points": "Mu",
+    "max_point": "Mu",
+    "last_point": "Mu"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v4:line-comparison-07aaf1161b5c57fa": {
+   "qt": "comparison",
+   "key": "Iota",
+   "alt": {
+    "most_points": "Iota",
+    "max_point": "Iota",
+    "last_point": "Iota"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v4:line-comparison-2456ba0b6d0ff72f": {
+   "qt": "comparison",
+   "key": "Eta",
+   "alt": {
+    "most_points": "Gamma",
+    "max_point": "Gamma",
+    "last_point": "Gamma"
+   },
+   "crossing": true,
+   "differs": {
+    "most_points": true,
+    "max_point": true,
+    "last_point": true
+   },
+   "any_differs": true
+  },
+  "v4:line-comparison-82e4a05d4a8a29b1": {
+   "qt": "comparison",
+   "key": "Beta",
+   "alt": {
+    "most_points": "Beta",
+    "max_point": "Beta",
+    "last_point": "Beta"
+   },
+   "crossing": true,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v4:line-comparison-72562333ea9d1e54": {
+   "qt": "comparison",
+   "key": "Zeta",
+   "alt": {
+    "most_points": "Zeta",
+    "max_point": "Zeta",
+    "last_point": "Zeta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v4:line-extremum-7186cd43e4789377": {
+   "qt": "extremum",
+   "key": "Gamma",
+   "alt": {
+    "most_points": "Gamma",
+    "max_point": "Gamma",
+    "last_point": "Gamma"
+   },
+   "crossing": true,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v4:line-comparison-5ab57a143d9fd1bc": {
+   "qt": "comparison",
+   "key": "Theta",
+   "alt": {
+    "most_points": "Theta",
+    "max_point": "Theta",
+    "last_point": "Theta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v4:line-comparison-8dd9d2cf423e91a7": {
+   "qt": "comparison",
+   "key": "Iota",
+   "alt": {
+    "most_points": "Iota",
+    "max_point": "Iota",
+    "last_point": "Iota"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v4:line-extremum-75eaba46db1dbf50": {
+   "qt": "extremum",
+   "key": "Zeta",
+   "alt": {
+    "most_points": "Zeta",
+    "max_point": "Zeta",
+    "last_point": "Zeta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v4:line-comparison-1839fc1a29eea5c2": {
+   "qt": "comparison",
+   "key": "Theta",
+   "alt": {
+    "most_points": "Theta",
+    "max_point": "Theta",
+    "last_point": "Theta"
+   },
+   "crossing": true,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v4:line-comparison-1b0b59523256b0ff": {
+   "qt": "comparison",
+   "key": "Lambda",
+   "alt": {
+    "most_points": "Lambda",
+    "max_point": "Lambda",
+    "last_point": "Lambda"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v4:line-extremum-f11a3abbebad20ac": {
+   "qt": "extremum",
+   "key": "Lambda",
+   "alt": {
+    "most_points": "Lambda",
+    "max_point": "Lambda",
+    "last_point": "Lambda"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v4:line-comparison-af7b0128ec34c61c": {
+   "qt": "comparison",
+   "key": "Mu",
+   "alt": {
+    "most_points": "Mu",
+    "max_point": "Mu",
+    "last_point": "Mu"
+   },
+   "crossing": true,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v4:line-extremum-77547a842bfeba12": {
+   "qt": "extremum",
+   "key": "Lambda",
+   "alt": {
+    "most_points": "Lambda",
+    "max_point": "Lambda",
+    "last_point": "Lambda"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v4:line-extremum-260a9a7d1b00b59a": {
+   "qt": "extremum",
+   "key": "Delta",
+   "alt": {
+    "most_points": "Delta",
+    "max_point": "Delta",
+    "last_point": "Delta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v4:line-comparison-cfe9647943f69945": {
+   "qt": "comparison",
+   "key": "Mu",
+   "alt": {
+    "most_points": "Mu",
+    "max_point": "Mu",
+    "last_point": "Mu"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v4:line-extremum-a47cce6dc44d2f37": {
+   "qt": "extremum",
+   "key": "Mu",
+   "alt": {
+    "most_points": "Mu",
+    "max_point": "Mu",
+    "last_point": "Mu"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v4:line-comparison-275cf9ca5f72e0be": {
+   "qt": "comparison",
+   "key": "Delta",
+   "alt": {
+    "most_points": "Delta",
+    "max_point": "Delta",
+    "last_point": "Delta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v4:line-extremum-da30566ea232e0bb": {
+   "qt": "extremum",
+   "key": "Beta",
+   "alt": {
+    "most_points": "Zeta",
+    "max_point": "Beta",
+    "last_point": "Zeta"
+   },
+   "crossing": true,
+   "differs": {
+    "most_points": true,
+    "max_point": false,
+    "last_point": true
+   },
+   "any_differs": true
+  },
+  "v4:line-extremum-a12a7ca9d2bd3f1e": {
+   "qt": "extremum",
+   "key": "Zeta",
+   "alt": {
+    "most_points": "Zeta",
+    "max_point": "Zeta",
+    "last_point": "Zeta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v4:line-comparison-d9bd0a6a9a706b4d": {
+   "qt": "comparison",
+   "key": "Delta",
+   "alt": {
+    "most_points": "Delta",
+    "max_point": "Delta",
+    "last_point": "Delta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v4:line-comparison-3bc58ab3aa7f3122": {
+   "qt": "comparison",
+   "key": "Theta",
+   "alt": {
+    "most_points": "Theta",
+    "max_point": "Theta",
+    "last_point": "Theta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v4:line-extremum-21ccd3585fcd8f05": {
+   "qt": "extremum",
+   "key": "Eta",
+   "alt": {
+    "most_points": "Eta",
+    "max_point": "Eta",
+    "last_point": "Eta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v4:line-extremum-57218a203002c1c3": {
+   "qt": "extremum",
+   "key": "Eta",
+   "alt": {
+    "most_points": "Eta",
+    "max_point": "Eta",
+    "last_point": "Eta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v4:line-comparison-9b7259c4848a93ec": {
+   "qt": "comparison",
+   "key": "Iota",
+   "alt": {
+    "most_points": "Iota",
+    "max_point": "Iota",
+    "last_point": "Iota"
+   },
+   "crossing": true,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v4:line-extremum-28d7880478ba188b": {
+   "qt": "extremum",
+   "key": "Beta",
+   "alt": {
+    "most_points": "Beta",
+    "max_point": "Beta",
+    "last_point": "Beta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v5:line-comparison-44a3b10035b8487c": {
+   "qt": "comparison",
+   "key": "Mu",
+   "alt": {
+    "most_points": "Mu",
+    "max_point": "Mu",
+    "last_point": "Mu"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v5:line-comparison-b35d51a8fa5e5d41": {
+   "qt": "comparison",
+   "key": "Theta",
+   "alt": {
+    "most_points": "Theta",
+    "max_point": "Theta",
+    "last_point": "Theta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v5:line-extremum-417560f6ee3e0908": {
+   "qt": "extremum",
+   "key": "Lambda",
+   "alt": {
+    "most_points": "Lambda",
+    "max_point": "Lambda",
+    "last_point": "Lambda"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v5:line-extremum-5e7a21eb07e4de68": {
+   "qt": "extremum",
+   "key": "Mu",
+   "alt": {
+    "most_points": "Mu",
+    "max_point": "Mu",
+    "last_point": "Mu"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v5:line-comparison-32425a66b8b7b06d": {
+   "qt": "comparison",
+   "key": "Kappa",
+   "alt": {
+    "most_points": "Kappa",
+    "max_point": "Kappa",
+    "last_point": "Beta"
+   },
+   "crossing": true,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": true
+   },
+   "any_differs": true
+  },
+  "v5:line-extremum-51f3341e3266c92c": {
+   "qt": "extremum",
+   "key": "Delta",
+   "alt": {
+    "most_points": "Delta",
+    "max_point": "Delta",
+    "last_point": "Delta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v5:line-extremum-bffd8eab08831791": {
+   "qt": "extremum",
+   "key": "Lambda",
+   "alt": {
+    "most_points": "Lambda",
+    "max_point": "Lambda",
+    "last_point": "Lambda"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v5:line-comparison-ea3d7b2692b488b6": {
+   "qt": "comparison",
+   "key": "Theta",
+   "alt": {
+    "most_points": "Theta",
+    "max_point": "Theta",
+    "last_point": "Theta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v5:line-extremum-a5e8412d5135c469": {
+   "qt": "extremum",
+   "key": "Beta",
+   "alt": {
+    "most_points": "Beta",
+    "max_point": "Beta",
+    "last_point": "Beta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v5:line-extremum-52633548dda235c1": {
+   "qt": "extremum",
+   "key": "Lambda",
+   "alt": {
+    "most_points": "Lambda",
+    "max_point": "Lambda",
+    "last_point": "Lambda"
+   },
+   "crossing": true,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v5:line-comparison-cedfb399c9f21e18": {
+   "qt": "comparison",
+   "key": "Delta",
+   "alt": {
+    "most_points": "Delta",
+    "max_point": "Delta",
+    "last_point": "Delta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v5:line-extremum-25195cf682572f1c": {
+   "qt": "extremum",
+   "key": "Gamma",
+   "alt": {
+    "most_points": "Gamma",
+    "max_point": "Gamma",
+    "last_point": "Gamma"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v5:line-comparison-1cdac327d56ea566": {
+   "qt": "comparison",
+   "key": "Epsilon",
+   "alt": {
+    "most_points": "Epsilon",
+    "max_point": "Epsilon",
+    "last_point": "Epsilon"
+   },
+   "crossing": true,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v5:line-comparison-1b5675061faea8a4": {
+   "qt": "comparison",
+   "key": "Alpha",
+   "alt": {
+    "most_points": "Alpha",
+    "max_point": "Alpha",
+    "last_point": "Alpha"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v5:line-extremum-670f3ac847c39818": {
+   "qt": "extremum",
+   "key": "Iota",
+   "alt": {
+    "most_points": "Iota",
+    "max_point": "Alpha",
+    "last_point": "Iota"
+   },
+   "crossing": true,
+   "differs": {
+    "most_points": false,
+    "max_point": true,
+    "last_point": false
+   },
+   "any_differs": true
+  },
+  "v5:line-comparison-4bebaaddf58427eb": {
+   "qt": "comparison",
+   "key": "Delta",
+   "alt": {
+    "most_points": "Delta",
+    "max_point": "Delta",
+    "last_point": "Delta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v5:line-extremum-43694f71a5c2b01c": {
+   "qt": "extremum",
+   "key": "Theta",
+   "alt": {
+    "most_points": "Theta",
+    "max_point": "Theta",
+    "last_point": "Theta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v5:line-extremum-932308b5baa0cb1e": {
+   "qt": "extremum",
+   "key": "Eta",
+   "alt": {
+    "most_points": "Eta",
+    "max_point": "Eta",
+    "last_point": "Eta"
+   },
+   "crossing": true,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v5:line-comparison-93dfc42783335fa5": {
+   "qt": "comparison",
+   "key": "Gamma",
+   "alt": {
+    "most_points": null,
+    "max_point": "Gamma",
+    "last_point": "Gamma"
+   },
+   "crossing": true,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v5:line-comparison-080fe2d3b3ef9f09": {
+   "qt": "comparison",
+   "key": "Kappa",
+   "alt": {
+    "most_points": "Kappa",
+    "max_point": "Kappa",
+    "last_point": "Kappa"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v5:line-comparison-fbbfddcce3c4c179": {
+   "qt": "comparison",
+   "key": "Delta",
+   "alt": {
+    "most_points": "Delta",
+    "max_point": "Delta",
+    "last_point": "Delta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v5:line-comparison-3960a8007218fb44": {
+   "qt": "comparison",
+   "key": "Gamma",
+   "alt": {
+    "most_points": "Gamma",
+    "max_point": "Gamma",
+    "last_point": "Gamma"
+   },
+   "crossing": true,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v5:line-extremum-081e12bdc26e3efd": {
+   "qt": "extremum",
+   "key": "Zeta",
+   "alt": {
+    "most_points": "Zeta",
+    "max_point": "Zeta",
+    "last_point": "Zeta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v5:line-extremum-c1de7077efd4fe73": {
+   "qt": "extremum",
+   "key": "Eta",
+   "alt": {
+    "most_points": "Eta",
+    "max_point": "Eta",
+    "last_point": "Eta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v5:line-comparison-452ae75a00253dcf": {
+   "qt": "comparison",
+   "key": "Epsilon",
+   "alt": {
+    "most_points": "Epsilon",
+    "max_point": "Epsilon",
+    "last_point": "Epsilon"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v5:line-extremum-55eddca1e9539ba1": {
+   "qt": "extremum",
+   "key": "Zeta",
+   "alt": {
+    "most_points": "Zeta",
+    "max_point": "Zeta",
+    "last_point": "Zeta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v5:line-comparison-99ec635707f73456": {
+   "qt": "comparison",
+   "key": "Gamma",
+   "alt": {
+    "most_points": "Beta",
+    "max_point": "Gamma",
+    "last_point": "Beta"
+   },
+   "crossing": true,
+   "differs": {
+    "most_points": true,
+    "max_point": false,
+    "last_point": true
+   },
+   "any_differs": true
+  },
+  "v5:line-extremum-51634079e698c1d3": {
+   "qt": "extremum",
+   "key": "Mu",
+   "alt": {
+    "most_points": "Mu",
+    "max_point": "Mu",
+    "last_point": "Mu"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v6:line-extremum-9b654447d745ad22": {
+   "qt": "extremum",
+   "key": "Epsilon",
+   "alt": {
+    "most_points": "Epsilon",
+    "max_point": "Epsilon",
+    "last_point": "Epsilon"
+   },
+   "crossing": true,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v6:line-comparison-e26d9d2f4f42f1fa": {
+   "qt": "comparison",
+   "key": "Epsilon",
+   "alt": {
+    "most_points": "Epsilon",
+    "max_point": "Epsilon",
+    "last_point": "Epsilon"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v6:line-extremum-451e41eb6f806918": {
+   "qt": "extremum",
+   "key": "Delta",
+   "alt": {
+    "most_points": "Delta",
+    "max_point": "Delta",
+    "last_point": "Delta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v6:line-extremum-1e34421b6bf58c97": {
+   "qt": "extremum",
+   "key": "Lambda",
+   "alt": {
+    "most_points": "Lambda",
+    "max_point": "Eta",
+    "last_point": "Lambda"
+   },
+   "crossing": true,
+   "differs": {
+    "most_points": false,
+    "max_point": true,
+    "last_point": false
+   },
+   "any_differs": true
+  },
+  "v6:line-extremum-426332d20cf4a03a": {
+   "qt": "extremum",
+   "key": "Gamma",
+   "alt": {
+    "most_points": "Gamma",
+    "max_point": "Gamma",
+    "last_point": "Gamma"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v6:line-comparison-f988be06cf4546d6": {
+   "qt": "comparison",
+   "key": "Lambda",
+   "alt": {
+    "most_points": "Lambda",
+    "max_point": "Lambda",
+    "last_point": "Lambda"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v6:line-extremum-33768ab35c8bffb8": {
+   "qt": "extremum",
+   "key": "Epsilon",
+   "alt": {
+    "most_points": "Epsilon",
+    "max_point": "Epsilon",
+    "last_point": "Epsilon"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v6:line-extremum-0a30828181d874d6": {
+   "qt": "extremum",
+   "key": "Alpha",
+   "alt": {
+    "most_points": "Alpha",
+    "max_point": "Alpha",
+    "last_point": "Alpha"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v6:line-extremum-7b2068941b771887": {
+   "qt": "extremum",
+   "key": "Eta",
+   "alt": {
+    "most_points": "Eta",
+    "max_point": "Eta",
+    "last_point": "Eta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v6:line-extremum-3ddc642e6942218e": {
+   "qt": "extremum",
+   "key": "Eta",
+   "alt": {
+    "most_points": "Eta",
+    "max_point": "Eta",
+    "last_point": "Eta"
+   },
+   "crossing": true,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v6:line-comparison-8a4265a469405216": {
+   "qt": "comparison",
+   "key": "Gamma",
+   "alt": {
+    "most_points": "Gamma",
+    "max_point": "Gamma",
+    "last_point": "Gamma"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v6:line-extremum-b7ad77b6e838056b": {
+   "qt": "extremum",
+   "key": "Gamma",
+   "alt": {
+    "most_points": "Gamma",
+    "max_point": "Gamma",
+    "last_point": "Gamma"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v6:line-comparison-82ae2155f170fd0e": {
+   "qt": "comparison",
+   "key": "Lambda",
+   "alt": {
+    "most_points": "Lambda",
+    "max_point": "Lambda",
+    "last_point": "Beta"
+   },
+   "crossing": true,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": true
+   },
+   "any_differs": true
+  },
+  "v6:line-extremum-a86f5e40ab94a4e3": {
+   "qt": "extremum",
+   "key": "Iota",
+   "alt": {
+    "most_points": "Iota",
+    "max_point": "Iota",
+    "last_point": "Iota"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v6:line-extremum-cd9d9fe884208036": {
+   "qt": "extremum",
+   "key": "Kappa",
+   "alt": {
+    "most_points": "Kappa",
+    "max_point": "Kappa",
+    "last_point": "Kappa"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v6:line-comparison-cdae2c1de54b65d2": {
+   "qt": "comparison",
+   "key": "Iota",
+   "alt": {
+    "most_points": "Iota",
+    "max_point": "Iota",
+    "last_point": "Iota"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v6:line-comparison-3a681008adccbfc6": {
+   "qt": "comparison",
+   "key": "Theta",
+   "alt": {
+    "most_points": "Theta",
+    "max_point": "Theta",
+    "last_point": "Theta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v6:line-comparison-85bb78f70624fd8c": {
+   "qt": "comparison",
+   "key": "Beta",
+   "alt": {
+    "most_points": "Beta",
+    "max_point": "Beta",
+    "last_point": "Beta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v6:line-comparison-b23f2acdbb940140": {
+   "qt": "comparison",
+   "key": "Zeta",
+   "alt": {
+    "most_points": "Zeta",
+    "max_point": "Zeta",
+    "last_point": "Zeta"
+   },
+   "crossing": true,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v6:line-extremum-208649599876556e": {
+   "qt": "extremum",
+   "key": "Eta",
+   "alt": {
+    "most_points": "Eta",
+    "max_point": "Eta",
+    "last_point": "Eta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v6:line-extremum-287e0115d190ddf3": {
+   "qt": "extremum",
+   "key": "Alpha",
+   "alt": {
+    "most_points": "Alpha",
+    "max_point": "Alpha",
+    "last_point": "Alpha"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v6:line-comparison-380816da59491069": {
+   "qt": "comparison",
+   "key": "Zeta",
+   "alt": {
+    "most_points": "Zeta",
+    "max_point": "Zeta",
+    "last_point": "Zeta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v6:line-comparison-97a9d8374761bc60": {
+   "qt": "comparison",
+   "key": "Beta",
+   "alt": {
+    "most_points": "Beta",
+    "max_point": "Beta",
+    "last_point": "Beta"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v6:line-extremum-4adece3956f26369": {
+   "qt": "extremum",
+   "key": "Theta",
+   "alt": {
+    "most_points": "Theta",
+    "max_point": "Theta",
+    "last_point": "Gamma"
+   },
+   "crossing": true,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": true
+   },
+   "any_differs": true
+  },
+  "v6:line-extremum-2b1e5dffe79cc4e1": {
+   "qt": "extremum",
+   "key": "Delta",
+   "alt": {
+    "most_points": "Delta",
+    "max_point": "Delta",
+    "last_point": "Epsilon"
+   },
+   "crossing": true,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": true
+   },
+   "any_differs": true
+  },
+  "v6:line-comparison-72e0ead58ba3ccea": {
+   "qt": "comparison",
+   "key": "Lambda",
+   "alt": {
+    "most_points": "Lambda",
+    "max_point": "Lambda",
+    "last_point": "Lambda"
+   },
+   "crossing": true,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v6:line-extremum-a559c6f54d2c4733": {
+   "qt": "extremum",
+   "key": "Gamma",
+   "alt": {
+    "most_points": "Gamma",
+    "max_point": "Gamma",
+    "last_point": "Gamma"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v6:line-comparison-02f1ffb8ca85d727": {
+   "qt": "comparison",
+   "key": "Mu",
+   "alt": {
+    "most_points": "Mu",
+    "max_point": "Mu",
+    "last_point": "Mu"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v6:line-comparison-79149cc6f272fc99": {
+   "qt": "comparison",
+   "key": "Kappa",
+   "alt": {
+    "most_points": "Kappa",
+    "max_point": "Kappa",
+    "last_point": "Kappa"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  },
+  "v6:line-extremum-3fb5eaaaac36b12f": {
+   "qt": "extremum",
+   "key": "Gamma",
+   "alt": {
+    "most_points": "Gamma",
+    "max_point": "Gamma",
+    "last_point": "Gamma"
+   },
+   "crossing": false,
+   "differs": {
+    "most_points": false,
+    "max_point": false,
+    "last_point": false
+   },
+   "any_differs": false
+  }
+ },
+ "counts": {
+  "v4": {
+   "line_cmp_ext": 33,
+   "matched": 33
+  },
+  "v5": {
+   "line_cmp_ext": 28,
+   "matched": 28
+  },
+  "v6": {
+   "line_cmp_ext": 30,
+   "matched": 30
+  },
+  "differs_most_points": 3,
+  "differs_max_point": 5,
+  "differs_last_point": 9,
+  "any_differs": 11,
+  "crossing": 26,
+  "total": 91
+ }
+}

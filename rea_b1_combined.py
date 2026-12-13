@@ -3,7 +3,10 @@
 rea_b1_combined.py — cross-validated logistic combination of REA and B1
 (mean token log-probability), per model, on the replicated pool.
 
-Both signals are z-scored per model before fitting. 5-fold CV, folds drawn
+Both signals are z-scored on each training fold before fitting.
+NOTE (release): main() scores against the earlier single_acc > 0.5 target and uses a 3-fold,
+300-replicate refit bootstrap. The paper's numbers use RM correctness and the 5-fold,
+2000-replicate refit of analysis/audit_open_items.py (part E4). 5-fold CV, folds drawn
 by instance cluster (instantiation:instance_id) so no instance's own render
 set leaks between train and test. Plain-numpy logistic regression (no
 sklearn/scipy available in this environment): gradient descent on the

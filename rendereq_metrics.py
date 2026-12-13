@@ -2,7 +2,10 @@
 """
 rendereq_metrics.py
 ===================
-Reference implementation for "Agreement Is Concentration, Not Correctness".
+Reference implementation for the RENDEQ paper (an earlier title was "Agreement Is Concentration,
+Not Correctness"). NOTE (release): rea_categorical, rm_categorical and is_correct match labels
+as exact strings. The paper matches categorical answers after trimming and case folding, as
+analysis/recompute_merged.py does.
 
 Contents
 --------
@@ -185,7 +188,8 @@ def render_equivalence_robustness(answer_sets, truths, numeric=False,
 
 
 def is_correct(pred, gt, numeric: bool, tau: float = TAU, eps: float = EPS) -> int:
-    """Single scoring rule, used everywhere, so accuracy is defined once."""
+    """Scoring rule of the per-run pipeline (exact string match for labels). The paper's numbers
+    use the case-folded rule of analysis/recompute_merged.py."""
     if numeric:
         p, g = _as_float(pred), _as_float(gt)
         if p is None or g is None:

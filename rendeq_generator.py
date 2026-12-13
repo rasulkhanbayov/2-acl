@@ -483,8 +483,8 @@ STYLE_SPACE: Dict[str, List[Any]] = {
     # bar/grouped_bar/stacked_bar/log_axis: category display order (cosmetic only —
     # permutes which bar is drawn where, data and answer are unchanged)
     "bar_sort": ["original", "ascending", "descending"],
-    # bar/grouped_bar/stacked_bar/log_axis: whether numeric value labels are drawn
-    # on top of each bar (cosmetic only)
+    # bar/log_axis only: whether numeric value labels are drawn on each bar. Not purely
+    # cosmetic, since a label can show the very value a question asks for
     "bar_labels": [False, True],
 }
 

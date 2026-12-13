@@ -9,8 +9,8 @@ RENDEQ redraws the data behind a chart in many styles. Every rendering in a set 
 Both are scored against the exact key. The repository contains:
 - the generator;
 - the inference, baseline and scoring code;
-- the SLURM jobs that produced every model output in the paper;
-- the analysis scripts that turn those outputs into the paper's numbers, together with their stored outputs;
+- the SLURM jobs of the final runs (three inputs of `merge_pools.py` come from earlier runs of the same code whose job scripts are not included, see step 2);
+- the analysis scripts that turn those outputs into the paper's numbers, with the stored JSON of every script that writes one;
 - the figure scripts.
 
 ## Layout
@@ -18,7 +18,7 @@ Both are scored against the exact key. The repository contains:
 | Path | Contents |
 |---|---|
 | `rendeq_generator.py` | The generator: data → question → exact answer and intermediate reads → K styled renderings (matplotlib and plotly), with self-checks |
-| `rendereq_infer.py`, `rendereq_baselines.py`, `score_predictions.py`, `rendereq_metrics.py` | Inference (greedy, at most 64 new tokens), baselines B1–B6, scoring, metrics |
+| `rendereq_infer.py`, `rendereq_baselines.py`, `score_predictions.py`, `rendereq_metrics.py` | Inference (greedy, at most 64 new tokens), the B2–B5 answers, per-run scoring, metrics. These scripts predate some of the paper's rules: `score_predictions.py`'s summary AUROC table uses the earlier majority-of-renderings target with case-sensitive matching, and `rendereq_baselines.py`'s own P(True) omits the question and its agreement scores use exact strings. Every number in the paper is recomputed from the raw per-rendering rows by `analysis/recompute_merged.py` and the other analysis scripts, which apply the paper's rules (RM-correctness target, case folding, the τ rule for B3–B5); the paper's P(True) is `compute_ptrue_all.py` |
 | `build_oos_paired.py`, `compute_token_agg.py` | Out-of-style split on the paper's own instances, and token-level aggregation over the eight views |
 | `retry_truncated.py` | Regenerates the answers that hit the 64-token cap with a larger cap (used for EXAONE-4.5-33B, 256 tokens) |
 | `ex_token_logprobs.py` | Re-runs EXAONE-4.5-33B's 256-token answers greedily with per-token log-probabilities, checking each against the stored output (job `slurm/run_e2_exaone_tokens.sh`) |
@@ -27,7 +27,7 @@ Both are scored against the exact key. The repository contains:
 | `build_augmentation_baseline.py`, `build_strong_augmentation.py` | Mild and strong pixel-augmentation arms |
 | `merge_pools.py`, `rebuild_fixtick.py`, `make_fixtick_sets.py`, `splice_fixtick.py` | Assemble the final pools, and the tick-locator fix (described in the paper's data-validation appendix) |
 | `slurm/` | GPU jobs (set `REPO_ROOT`, your account and QoS before `sbatch`) |
-| `analysis/` | Scripts that produce every number in the paper, with their stored JSON outputs |
+| `analysis/` | Scripts that produce every number in the paper, with the stored JSON of every script that writes one (`audit_lhat_qtype.py`, `sim_lhat_finiteK.py` and `audit_library_balance.py` only print) |
 | `figures/` | Figure scripts |
 | `requirements/` | Exact package lists of the inference, analysis and rendering environments |
 | `sample_data/` | 14 instances of v4 (two per family) in their final form, with all 8 renderings each |
@@ -65,7 +65,7 @@ Fourteen instances only show that the pipeline runs. The scorer's summary statis
 
 - **GPUs:** A100 80 GB. Qwen2.5-VL-32B runs on one GPU with `--mem=96000MB`. One job, Gemma-3-12B in `run_review_gpu.sh`, ran on an H200 with the same bf16 code.
 - **Gated model:** Gemma-3-12B is gated on the Hugging Face Hub. Accept its license, then run `export HF_TOKEN=...` before `sbatch`.
-- **Model licenses:** Qwen2.5-VL-7B/32B Apache-2.0, Qwen2.5-VL-3B Qwen Research License, InternVL2-8B MIT, Gemma-3-12B Gemma Terms of Use.
+- **Model licenses:** Qwen2.5-VL-7B/32B Apache-2.0, Qwen2.5-VL-3B Qwen Research License, InternVL2-8B MIT, Gemma-3-12B Gemma Terms of Use, EXAONE-4.5-33B EXAONE AI Model License Agreement 1.2-NC (non-commercial).
 
 ## Reproducing the paper
 
@@ -95,7 +95,9 @@ All commands run from the repository root.
 | Out-of-style split and token-level aggregation | `slurm/run_m2m3.sh <model>` |
 | EXAONE-4.5-33B: main, pixel arm, P(True), then the 256-token re-run of cut-off answers (model key `ex256`) | `slurm/run_exaone.sh main`, `pixel`, `ptrue`, `retry` |
 
-Then assemble the final pools on CPU:
+Order: run the main-inference jobs (the first three rows), then `merge_pools.py` below, because the other jobs read the merged pools and manifests it writes; `splice_fixtick.py` runs after `run_fixtick.sh`. `merge_pools.py` also reads three inputs from earlier runs of the same `rendereq_infer.py` and `rendereq_baselines.py` code whose job scripts are not included: the unchanged 3B instances (`results/{v}_3b/`), the bf16 baselines of 7B and InternVL2-8B on unchanged instances (`results/{v}_{m}/baselines_seed0.jsonl`), and 3B's mild pixel arm on v4 (`results/v4_augcontrol_3b/`). The paths are listed in its docstring.
+
+Assemble the final pools on CPU:
 
 ```
 python3 merge_pools.py --models 3b 7b internvl m4 q32
@@ -116,6 +118,7 @@ python3 splice_fixtick.py 3b 7b internvl m4 q32
 | Concentrated versus diffuse errors within extremum questions, the REA+B1 combination on unseen renderings, RM without the value-label families; REA vs B1 within question type; the pixel arm without the value-label families; agreement with other models as a second signal | `MODELS="7b 3b internvl m4 q32" NB=10 python3 analysis/audit_second_pass.py`, the same for `analysis/audit_qtype_strata.py`, `analysis/audit_pixel_nolabel.py` and `analysis/audit_crossmodel.py` (each uses `NBOOT=2000` resamples by default) |
 | Pixel-arm mode versus self-consistency accuracy (App. H) | `NB=2000 python3 analysis/audit_pixel_vs_sc.py` |
 | Final internal review: B3 against a label neither signal shares (App. M), compute-matched leave-one-out comparators (App. K), the REA+B1 combination bootstrap with the 5-fold estimator (App. G), Holm over the held-fixed tests (App. M), accuracy by aspect ratio (App. D) | `NB=2000 PARTS="E1 E3 E5 X" python3 analysis/audit_open_items.py`, and the slow E4 part as one process per model, `PARTS=E4 MODELS=<m> NB=2000 OUT_JSON=analysis/audit_open_items_E4_<m>.json python3 analysis/audit_open_items.py`, merged into the `E4` key of `analysis/audit_open_items.json` |
+| Line questions that admit another reading (App. D), labels against library lifts on bar and log-axis charts (App. G), the rank-combination leave-one-out comparator (App. K), results without the ambiguous line questions (App. D), the finite-K simulation (App. M), library balance by instantiation (Table 7) | `python3 analysis/audit_line_ambiguity.py` (writes the JSON the next script reads), then `MODELS="7b 3b internvl m4 q32" NB=2000 python3 analysis/audit_final_checks.py`; `python3 analysis/sim_lhat_finiteK.py`; `python3 analysis/audit_library_balance.py` |
 | Labels against library on their common instances (paired) | `NB=5000 python3 analysis/paired_factor_test.py` (`DRAWS=20 NB=2000` for the sensitivity check) |
 | B3 and semantic entropy scored against their own self-consistency answer | `NB=5000 python3 analysis/rescore_sc_target.py` |
 | B3 and semantic entropy at temperature 1.0, P(True) for the aggregated answer, standard verbalized confidence | `NB=5000 python3 analysis/analyze_review_gpu.py` |
@@ -136,8 +139,8 @@ python3 figures/make_fig_coupling.py
 - Cross-model summaries average per-model differences.
 - Families use a two-way bootstrap.
 - The detector comparisons use a Holm correction over 35 tests.
-- Bootstrap and cross-validation use seed 42.
-- The REA+B1 combination has an L2 penalty of 1e-3, 5 folds, and a 3-fold refit in each of 300 bootstrap replicates.
+- Bootstrap and cross-validation use seed 42, except the held-fixed ablations, the per-factor lifts and several appendix checks, which use seed 0 (as the paper states).
+- The REA+B1 combination has an L2 penalty of 1e-3 and 5 folds. Its intervals in the paper refit the same 5-fold combination in each of 2000 bootstrap replicates (`analysis/audit_open_items.py`, part E4). The faster 3-fold, 300-replicate refit in `rea_b1_combined.py` and `recompute_merged.py` section C is superseded.
 
 ## License
 

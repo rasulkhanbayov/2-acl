@@ -21,7 +21,7 @@ E4  The REA+B1 combination of App. G with a bootstrap that refits the same 5-fol
     PARTS=E4 MODELS=7b OUT_JSON=analysis/audit_open_items_E4_7b.json, then merge (see the README).
 E5  Replays recompute_merged.py section S exactly (same draws and bootstrap stream, 5000 replicates; the
     CIs are checked against recompute_merged.json) to get two-sided bootstrap p-values for the ten
-    per-model held-fixed tests of Fig. 1c, then Holm over those ten and the pooled paired
+    per-model held-fixed tests of Fig. 2c, then Holm over those ten and the pooled paired
     labels-minus-library test (paired_factor_test.json). Also the labels drop split by which level
     the fixed arm holds.
 X   InternVL2-8B single-render accuracy by aspect ratio; concentrated share by question type.
@@ -164,7 +164,7 @@ if "E5" in PARTS:
     pf = json.load(open(os.path.join(HERE, "paired_factor_test.json")))
     RM_ = json.load(open(os.path.join(HERE, "recompute_merged.json")))
     RES["E5"] = dict(paired_mean=pf.get("mean_models"), paired_mean_no_m4=pf.get("mean_models_no_m4"))
-    # family: the ten per-model held-fixed tests of Fig. 1c, replicated exactly from recompute_merged
+    # family: the ten per-model held-fixed tests of Fig. 2c, replicated exactly from recompute_merged
     # section S (same draws, same bootstrap stream) so the CIs can be checked against the stored ones,
     # plus a two-sided bootstrap p-value; then the pooled paired labels-minus-library test.
     NBS = int(RM_["meta"]["NB"]) if "meta" in RM_ and "NB" in RM_["meta"] else 5000

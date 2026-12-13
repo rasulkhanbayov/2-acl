@@ -1,4 +1,4 @@
-"""Concentrated errors (L-hat = 1) by question type, for Section 6.2 'Where agreement fails'.
+"""Concentrated errors (L-hat = 1) by question type, for Section 6.3 'Where agreement fails'.
 
 Comparison and trend-sign questions offer two answers, so a wrong mode there is concentrated
 by construction unless the model names a third item. Extremum questions can spread errors.
