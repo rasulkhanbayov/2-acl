@@ -67,6 +67,18 @@ Fourteen instances only show that the pipeline runs. The scorer's summary statis
 - **Gated model:** Gemma-3-12B is gated on the Hugging Face Hub. Accept its license, then run `export HF_TOKEN=...` before `sbatch`.
 - **Model licenses:** Qwen2.5-VL-7B/32B Apache-2.0, Qwen2.5-VL-3B Qwen Research License, InternVL2-8B MIT, Gemma-3-12B Gemma Terms of Use, EXAONE-4.5-33B EXAONE AI Model License Agreement 1.2-NC (non-commercial).
 
+## Fixed settings
+
+No model is trained or fine-tuned. Every result comes from inference with the released checkpoints, followed by CPU analysis. No hyperparameter search was run.
+
+- **Decoding:** greedy, at most 64 new tokens (256 for EXAONE-4.5-33B), K=8 renderings per instance, bf16.
+- **Images:** the Qwen processor keeps each image at native resolution within its default pixel limits. InternVL2-8B receives one bicubic 448×448 resize without its dynamic tiling. Gemma-3-12B uses its own chat template and default image processing.
+- **Scoring:** a numeric answer is correct within τ=5% of the key relative to its magnitude (within 1e-6 when the key is zero). A categorical answer is correct on an exact match after trimming and case folding.
+- **B3:** eight samples at temperature 0.7 (1.0 in the robustness appendix), other sampling parameters at each model's released defaults (top-k 50, top-p 1.0 for the Qwen models and InternVL2-8B; top-k 64, top-p 0.95 for Gemma-3-12B). The main B3 samples were drawn without an explicit sampling seed, so a rerun reproduces them only in distribution.
+- **Repetition penalty:** the Qwen models' released generation configuration sets a repetition penalty of 1.05. It applies to all their generations, greedy ones included, and to the token scores that B1 averages.
+- **B6 (P(True)):** shows the question and the parsed rendering-0 answer (the first 80 characters of the output when it does not parse) and reads the softmax mass on "Yes", renormalized over "Yes" and "No" (`compute_ptrue_all.py`).
+- **Compute:** about 128 A100-hours plus 2 H200-hours over all our cluster jobs, including review-period and failed runs, as the paper's implementation appendix reports.
+
 ## Reproducing the paper
 
 All commands run from the repository root.
